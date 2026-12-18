@@ -139,7 +139,7 @@
 
 </style></head>
 <body><header><div class="brand"><div class="brandmark">AT<span>+</span></div><div><strong>AT CONNECT<span class="dot">.</span></strong><small>Prévention &amp; sécurité</small></div></div><div class="headright"><span class="private"><i></i> <span id="cloud-state">V9.5</span></span><button id="dashboard-nav" class="ghost">Tableau de bord</button><button id="restart" class="ghost">Nouvelle déclaration</button><button id="cloud-auth" class="ghost">Connexion</button></div></header>
-<main id="app"></main><footer><span>AT CONNECT · Version pilote · V2 Intelligence locale</span><span>Mails non conservés · Registre sécurisé par magasin · Usage réel après validation.</span></footer>
+<main id="app"></main><footer><span>AT CONNECT · Version pilote · V3 Intelligence locale</span><span>Mails non conservés · Registre sécurisé par magasin · Usage réel après validation.</span></footer>
 <div id="toast" role="status" aria-live="polite"></div><script>
 (function(root){
 'use strict';
@@ -1637,6 +1637,7 @@ function dashboard(){
  ${!dash.demo&&dash.year!=="all"&&totalStore.undated?`<div class="notice dash-undated">${totalStore.undated} déclaration(s) sans date exclue(s) du filtre. <button id="dash-all-dates" class="link">Afficher toutes les dates</button></div>`:""}
  <div class="kpi-grid">${kpis}</div>
  ${V.extras(storeRows,rs,dash.year,dash.month)}
+ ${localStatsInsights(rs)}
  <section class="panel v9-plan" id="v9-plan"></section>
  ${!dash.demo&&Q.getStore(dash.store)?.role==="gestionnaire"?'<section class="panel v9-mail-settings v9-noprint" id="v9-settings"></section>':""}
  <div class="dash-follow-summary"><div><span class="small">Suivi des mesures</span><strong>${m.open} dossier${m.open===1?"":"s"} à évaluer ou en cours de suivi</strong></div><div class="follow-counters"><span><b>${m.closed}</b> clôturé${m.closed===1?"":"s"}</span><span><b>${m.rescue}</b> appel${m.rescue===1?"":"s"} aux secours externes</span></div></div>
@@ -1729,7 +1730,7 @@ function persist(f,value){delete state.smartConflicts[f.id];delete state.smartEv
 function commitCurrent(){const f=field();const el=$("answer");if(el&&el.value.trim())persist(f,el.value);else if(f.type==="choice"&&state.choice)persist(f,state.choice);}
 function jump(id,fromReview=false,rapidMissing=false){state.current=id;state.view="guided";state.fromReview=fromReview;state.rapidMissing=rapidMissing;state.choice="";render();window.scrollTo(0,0)}
 function showReview(){state.fromReview=false;state.rapidMissing=false;state.view="review";render();window.scrollTo(0,0);}
-function completeRapid(){const miss=A.count(state.d).missing;if(miss.length)jump(miss[0].id,false,true);else showReview();}
+function completeRapid(){const order=['identity','accident','place','facts','injury','body','rescue','aid','immediate','witness','activity','environment','equipment','goods','third','cause','preventive'];const rank=id=>order.includes(id)?order.indexOf(id):order.length;const miss=A.count(state.d).missing.slice().sort((a,b)=>rank(a.id)-rank(b.id));if(miss.length)jump(miss[0].id,false,true);else showReview();}
 function goNext(v){const f=field();if(!String(v||"").trim()){$("qerror").textContent="Saisissez une réponse ou choisissez « Information inconnue ».";return;}
 persist(f,v);
 if(state.fromReview){showReview();return;}
@@ -1797,6 +1798,20 @@ function bindPrevention(stage){
   t.value=appendProposal(t.value,item.insert);btn.textContent="Ajouté";btn.disabled=true;toast(mode==="confirmed"?"Réalisation déclarée : vérifiez la formulation.":"Piste ajoutée à vérifier / valider.");
  });
 }
+function localLegalReview(){
+ return '<details class="panel"><summary><strong>Repères réglementaires français</strong></summary><p>Salarié : informer l’employeur dans la journée ou au plus tard dans les 24 heures, sauf exceptions (CSS R441-2). Employeur : déclaration à la CPAM dans les 48 heures hors dimanches et jours fériés (CSS L441-2 et R441-3). Le mail interne ne remplace pas la déclaration officielle.</p><p>Accident mortel : information de l’inspection du travail dans les 12 heures selon les conditions de l’article R4121-5 du Code du travail. Registre bénin : uniquement si les conditions légales sont réunies (CSS L441-4).</p><p>Vérifier les textes applicables et les exceptions avant décision. <a href="https://www.legifrance.gouv.fr/" target="_blank" rel="noopener noreferrer">Légifrance</a> · <a href="https://www.ameli.fr/entreprise" target="_blank" rel="noopener noreferrer">Assurance Maladie</a></p></details>';
+}
+function localCauseTree(){
+ const d=state.d,qs=I.questions(d,state.type);
+ const groups=qs.map(q=>{const a=I.parse(d.cause,q);return '<details><summary>'+esc(q.title)+' — '+esc(a?I.status[a.status]:'À documenter')+'</summary><p>'+esc(q.question)+'</p>'+(a&&a.answer?'<p>'+esc(a.answer)+'</p>':'')+'</details>';}).join('');
+ return '<section class="panel"><h3>Arbre des causes · exploration</h3><p class="small">Événement déclaré → facteurs à documenter. Les liens ne sont pas des causalités démontrées.</p><p><strong>Événement :</strong> '+esc(d.facts||'Non renseigné')+'</p><div style="border-left:2px solid currentColor;padding-left:16px">'+groups+'</div><p>Utilisez « Enquête guidée & causes » pour renseigner les branches et leur niveau de preuve.</p></section>';
+}
+function localStatsInsights(rs){
+ const n=rs.length, counts=new Map();
+ for(const r of rs){if(!r.zone||!r.mechanism||/non renseign/i.test(r.zone+' '+r.mechanism))continue;const k=r.zone+' — '+r.mechanism;counts.set(k,(counts.get(k)||0)+1);}
+ const top=[...counts].filter(x=>x[1]>=2).sort((a,b)=>b[1]-a[1]).slice(0,5);
+ return '<section class="panel"><h3>Intelligence statistique · récurrences</h3><p class="small">'+n+' déclaration(s) dans le filtre actif. Fréquences observées, sans estimation du risque individuel.</p>'+(top.length?'<ol>'+top.map(x=>'<li>'+esc(x[0])+' : '+x[1]+' cas ('+Math.round(100*x[1]/n)+' %). Examiner les conditions communes.</li>').join('')+'</ol>':'<p>Aucune combinaison zone/mécanisme répétée au moins deux fois parmi les dossiers classés.</p>')+'<p class="small">Sans heures travaillées ni effectifs exposés, aucun taux de fréquence fiable ne peut être calculé.</p></section>';
+}
 function localIntelligenceReview(){
  const d=state.d,a=P.analyze(d,state.type),missing=A.count(d).missing;
  const known=v=>v&&v!==A.U&&v!==A.NA&&!/^(?:non renseign|inconnu|sans objet)/i.test(String(v));
@@ -1808,7 +1823,7 @@ function localIntelligenceReview(){
  const risks=a.risks.map(x=>'<li>'+esc(x.title)+' — mécanisme possible à vérifier, non cause établie.</li>').join('');
  return '<section class="panel prevent-review"><h3>Intelligence locale · Synthèse du dossier</h3><p class="small">Analyse par règles métier, sans appel IA externe. Les éléments ci-dessous ne constituent pas une conclusion d’enquête.</p><h4>Chronologie déclarée</h4>'+(rows?'<ul>'+rows+'</ul>':'<p>Aucun repère temporel renseigné.</p>')+'<h4>Informations prioritaires manquantes</h4>'+(checks?'<ul>'+checks+'</ul>':'<p>Aucun champ prioritaire vide détecté.</p>')+'<p class="small">'+unknown+' réponse(s) explicitement inconnue(s) ; elles ne sont pas des faits établis.</p><h4>Pistes de prévention</h4>'+(risks?'<ul>'+risks+'</ul>':'<p>Analyse générale nécessaire.</p>')+'<p class="small">Avant envoi : vérifier les faits rapportés, les sources et les actions réellement effectuées. Ne pas attribuer de responsabilité sans enquête.</p></section>';
 }
-function preventionReview(){const a=P.analyze(state.d,state.type);return localIntelligenceReview()+`<section class="panel prevent-review"><div class="prevent-review-title"><div><h3>Assistant d’analyse &amp; prévention</h3><p class="small">${a.risks.length?"Pistes issues des indices du dossier, à vérifier avant décision.":"Aucun risque précis détecté : l’assistant propose une méthode d’analyse générale."}</p></div><span class="prevent-tag">${a.risks.length?`${a.risks.length} piste(s) ciblée(s)`:"Général"}</span></div>${a.risks.length?`<div class="prevent-risk-list">${a.risks.map(r=>`<span class="prevent-chip">${esc(r.title)}</span>`).join("")}</div>`:""}<div class="actions prevent-review-actions"><button class="secondary" id="prevent-cause">Enquête guidée &amp; causes</button><button class="secondary" id="prevent-immediate">Mesures immédiates</button><button class="primary" id="prevent-preventive">Mesures préventives</button></div><p class="small">L’assistant ne valide ni une cause, ni une action. Vous choisissez les propositions qui figurent dans le mail.</p></section>`;}
+function preventionReview(){const a=P.analyze(state.d,state.type);return localIntelligenceReview()+localCauseTree()+localLegalReview()+`<section class="panel prevent-review"><div class="prevent-review-title"><div><h3>Assistant d’analyse &amp; prévention</h3><p class="small">${a.risks.length?"Pistes issues des indices du dossier, à vérifier avant décision.":"Aucun risque précis détecté : l’assistant propose une méthode d’analyse générale."}</p></div><span class="prevent-tag">${a.risks.length?`${a.risks.length} piste(s) ciblée(s)`:"Général"}</span></div>${a.risks.length?`<div class="prevent-risk-list">${a.risks.map(r=>`<span class="prevent-chip">${esc(r.title)}</span>`).join("")}</div>`:""}<div class="actions prevent-review-actions"><button class="secondary" id="prevent-cause">Enquête guidée &amp; causes</button><button class="secondary" id="prevent-immediate">Mesures immédiates</button><button class="primary" id="prevent-preventive">Mesures préventives</button></div><p class="small">L’assistant ne valide ni une cause, ni une action. Vous choisissez les propositions qui figurent dans le mail.</p></section>`;}
 function guided(){
 const f=field(), a=active(), idx=a.findIndex(x=>x.id===f.id), stats=A.count(state.d), percent=Math.round(stats.done/stats.total*100), sec=A.sections[f.section];state.current=f.id;state.choice=f.type==="choice"?(f.choices.includes(state.d[f.id])?state.d[f.id]:""):"";
 const nav=A.sections.map((s,i)=>{const ff=a.filter(x=>x.section===i);const done=ff.every(x=>A.answered(state.d,x.id));return `<button class="sectionbtn ${i===f.section?"active":""} ${done?"done":""}" data-section="${i}" aria-label="${esc(s.title)}"><span class="stepnum">${done?"✓":i+1}</span><span>${esc(s.short)}</span></button>`}).join("");
