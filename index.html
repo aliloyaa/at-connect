@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="AT CONNECT — assistant de déclaration des accidents du travail"><title>AT CONNECT V9.1 | Déclaration d'accident</title><style>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="AT CONNECT — assistant de déclaration des accidents du travail"><title>AT CONNECT V9.2 | Déclaration d'accident</title><style>
 :root{--ink:#172b3a;--navy:#173b50;--muted:#60747d;--teal:#007b72;--teal2:#00665f;--border:#dce5e6;--bg:#f4f7f7;--white:#fff;--light:#e9f5f2;--danger:#a24726;--radius:15px;--shadow:0 12px 30px #152b3720}
 *{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--bg);font:16px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,input,textarea,select{font:inherit}button{cursor:pointer;border:none;border-radius:9px;font-weight:650;padding:11px 16px;transition:background .15s,transform .15s}button:active{transform:translateY(1px)}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #65bdb2;outline-offset:3px}button:disabled{opacity:.5;cursor:not-allowed}.primary{background:var(--teal);color:white}.primary:hover{background:var(--teal2)}.secondary{background:white;color:var(--navy);border:1px solid var(--border)}.secondary:hover,.ghost:hover{background:#e8f0f0}.ghost{color:var(--navy);background:transparent;padding:9px 13px}.link{background:none;color:var(--teal);padding:6px 0;text-decoration:underline;text-underline-offset:3px}header{height:80px;background:white;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;padding:0 clamp(16px,4vw,48px);gap:10px}.brand{display:flex;align-items:center;gap:12px}.brandmark{background:var(--navy);color:white;border-radius:13px;width:47px;height:47px;display:grid;place-content:center;position:relative;font-size:19px;font-weight:800;letter-spacing:-1px}.brandmark span{position:absolute;right:4px;top:0;color:#7ce6ce;font-size:18px}.brand strong{font-size:20px;letter-spacing:-.7px;line-height:1}.dot{color:var(--teal)}.brand small{display:block;color:var(--muted);font-size:12px;margin-top:3px}.headright{display:flex;align-items:center;gap:13px}.private{color:var(--teal2);font-weight:600;font-size:13px;white-space:nowrap;display:flex;align-items:center;gap:7px}.private i{display:block;width:8px;height:8px;background:var(--teal);border-radius:50%}main{max-width:1450px;margin:0 auto;padding:32px clamp(16px,3vw,42px) 48px;min-height:calc(100vh - 153px)}h1,h2,h3,p{margin:0}h1{font-size:clamp(28px,4vw,45px);line-height:1.13;letter-spacing:-1.6px}h2{font-size:25px;line-height:1.2;letter-spacing:-.6px}h3{font-size:17px}p{color:var(--muted)}.lead{font-size:17px;margin-top:10px;max-width:700px}.panel{background:white;border:1px solid var(--border);border-radius:var(--radius)}.welcome{max-width:1020px;margin:22px auto 0}.welcomehero{padding:42px;background:var(--navy);color:white;border-radius:20px;display:grid;grid-template-columns:1fr 245px;align-items:center;gap:24px}.welcomehero p{color:#d1e4e6}.heroart{height:160px;border-radius:18px;border:1px solid #ffffff3b;background:#ffffff0b;padding:15px;display:grid;gap:10px;align-content:center;transform:rotate(-3deg)}.artline{display:flex;gap:10px;align-items:center;color:#e3f4f1;font-size:13px;padding:8px 10px;background:#ffffff0b;border-radius:8px}.artline b{display:grid;place-content:center;width:22px;height:22px;border-radius:5px;background:#66d7bf;color:#183b49}.welcomeform{margin-top:20px;padding:25px}.label{display:block;font-weight:650;margin-bottom:7px;color:var(--ink);font-size:14px}.input,textarea,select{display:block;width:100%;border:1px solid #bfcfd0;border-radius:9px;color:var(--ink);background:#fff;padding:12px;min-height:46px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:18px}.modegrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:10px 0 20px}.mode{padding:20px;background:#fff;border:1px solid var(--border);text-align:left;color:var(--ink);border-radius:12px}.mode[aria-pressed=true]{border:2px solid var(--teal);background:var(--light);padding:19px}.mode small{display:block;margin-top:7px;color:var(--muted);font-weight:400}.modeicon{color:var(--teal);font-size:25px;margin-bottom:7px}.actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.actions .right{margin-left:auto}.notice{font-size:14px;line-height:1.5;background:#fff5e8;color:#76551f;border:1px solid #f2deba;padding:12px 14px;border-radius:10px;margin-top:16px}.workspace{display:grid;grid-template-columns:239px minmax(0,1.25fr) minmax(275px,.8fr);gap:20px;align-items:start}.left{padding:20px 14px;position:sticky;top:20px}.progress{padding:0 7px 17px;border-bottom:1px solid var(--border);margin-bottom:13px}.progressline{display:flex;justify-content:space-between;align-items:center;font-size:14px;gap:10px}.progressline strong{color:var(--teal)}.track{height:7px;background:#e6eeed;border-radius:10px;overflow:hidden;margin-top:10px}.fill{height:100%;background:var(--teal);border-radius:10px;transition:width .25s}.sectionbtn{display:flex;gap:9px;align-items:center;width:100%;text-align:left;background:transparent;color:var(--muted);padding:11px 7px;font-size:14px;font-weight:550;margin:3px 0}.sectionbtn.active{background:var(--light);color:var(--teal2)}.sectionbtn:hover{background:#eef4f3}.stepnum{width:26px;height:26px;border:1px solid #cad7d7;border-radius:100%;display:grid;place-content:center;flex:none;font-size:12px}.sectionbtn.done .stepnum{background:#d9f0e9;border-color:#a9d8ca;color:var(--teal)}.sectionbtn.active .stepnum{background:var(--teal);color:white;border-color:var(--teal)}.sidebarbottom{border-top:1px solid var(--border);margin-top:14px;padding:14px 7px 0;font-size:13px;color:var(--muted)}.mainpanel{overflow:hidden}.paneltop{padding:19px 24px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:10px}.paneltop span{color:var(--muted);font-size:13px}.assistant{display:flex;align-items:center;gap:10px}.avatar{width:37px;height:37px;border-radius:11px;background:var(--light);display:grid;place-content:center;font-weight:800;color:var(--teal)}.qbody{padding:24px}.qmeta{font-size:13px;color:var(--teal);font-weight:700;margin-bottom:10px}.question{font-size:clamp(22px,2.4vw,28px);line-height:1.24;letter-spacing:-.6px;margin-bottom:11px}.hint{font-size:14px;color:var(--muted);margin:0 0 22px}.fieldarea{margin-top:20px}.choices{display:grid;gap:9px}.choice{background:white;border:1px solid var(--border);color:var(--ink);display:flex;align-items:center;gap:11px;min-height:49px;text-align:left;font-weight:500}.choice:before{content:"";width:17px;height:17px;border:1.5px solid #b9c9c7;border-radius:50%;flex:none}.choice[aria-pressed=true]{border-color:var(--teal);background:var(--light);color:var(--teal2);font-weight:650}.choice[aria-pressed=true]:before{border:5px solid var(--teal);background:white}.qbuttons{margin-top:22px}.skip{font-size:14px}.small{font-size:13px;color:var(--muted)}.rightpanel{padding:20px;position:sticky;top:20px}.rightpanel h3{margin-bottom:4px}.rightpanel p{font-size:13px}.summaryrow{border-top:1px solid var(--border);padding:12px 0;display:grid;gap:2px;font-size:14px}.summaryrow:first-of-type{margin-top:16px}.summaryrow strong{font-size:13px;color:var(--muted);font-weight:550}.summaryrow span{white-space:pre-wrap;overflow-wrap:anywhere}.summaryrow button{padding:0;text-align:left}.pending{color:#8a989c;font-style:italic}.pill{display:inline-block;font-size:12px;color:var(--teal2);background:var(--light);padding:4px 9px;border-radius:20px;font-weight:650}.error{color:#a5362b;font-size:14px;margin-top:8px}.reviewheader{max-width:1050px;margin:0 auto 20px;display:flex;justify-content:space-between;align-items:end;gap:20px}.reviewgrid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:20px;max-width:1050px;margin:0 auto}.mail{padding:24px;min-width:0}.mailhead{border-bottom:1px solid var(--border);padding-bottom:15px;margin-bottom:12px}.mailhead .subject{font-size:18px;font-weight:700;margin-top:7px;overflow-wrap:anywhere}.reportsection{padding:15px 0;border-bottom:1px solid var(--border)}.reportsection:last-child{border:0}.reportsection h3{color:var(--navy)}.reportline{margin:8px 0;color:var(--ink);overflow-wrap:anywhere;white-space:pre-wrap}.reportline b{font-weight:650}.reviewside{padding:20px;position:sticky;top:20px}.reviewside .actions{display:grid;margin-top:16px}.reviewside .actions button{width:100%}.check{display:flex;gap:9px;align-items:start;font-size:14px;margin-top:18px}.check input{width:18px;height:18px;margin-top:2px;accent-color:var(--teal);flex:none}.warning{background:#fff4e6;border:1px solid #f1d8b8;border-radius:10px;padding:13px;font-size:14px;margin-top:12px;color:#754920}.reviewedit{background:transparent;color:var(--teal);font-size:13px;padding:2px 6px;float:right}.rapid{max-width:980px;margin:auto}.rapid .panel{padding:24px;margin-top:18px}.rapid textarea{min-height:180px}.rapid .hint{margin-top:10px}.rapid .actions{margin-top:16px}footer{max-width:1450px;margin:auto;padding:16px clamp(16px,3vw,42px);display:flex;justify-content:space-between;gap:16px;font-size:12px;color:var(--muted)}#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--navy);color:white;border-radius:10px;padding:12px 18px;display:none;box-shadow:var(--shadow);z-index:10;max-width:90vw}.mobileprogress{display:none}.reviewactions{display:flex;justify-content:flex-end;gap:8px}.topintro{display:flex;justify-content:space-between;align-items:end;margin-bottom:20px;gap:12px}.topintro h1{font-size:28px;letter-spacing:-.7px}.topintro p{font-size:14px;margin-top:4px}
 @media(max-width:1100px){.workspace{grid-template-columns:220px minmax(0,1fr)}.rightpanel{display:none}}@media(max-width:720px){header{height:67px;padding:0 12px}.brandmark{width:39px;height:39px}.brand strong{font-size:17px}.brand small{font-size:11px}.private{display:none}.headright .ghost{font-size:12px;padding:8px}.welcome{margin-top:0}.welcomehero{padding:25px;grid-template-columns:1fr}.heroart{display:none}.welcomeform{padding:17px}.fields,.modegrid{grid-template-columns:1fr}.mode{padding:15px}.mode[aria-pressed=true]{padding:14px}.workspace{display:block}.left{position:static;margin-bottom:12px;padding:10px}.left .progress{padding:0 4px 7px;margin:0;border-bottom:0}.sections{display:flex;overflow:auto;gap:3px;scrollbar-width:thin}.sectionbtn{min-width:0;width:auto;padding:7px 8px;white-space:nowrap;flex:0 0 auto;font-size:0}.sectionbtn.active{font-size:12px}.sidebarbottom{display:none}.topintro{margin-bottom:13px}.topintro h1{font-size:23px}.topintro p{font-size:13px}.topintro .secondary{font-size:13px;padding:8px}.paneltop,.qbody{padding:16px}.qbody{min-height:310px}.reviewheader{display:block}.reviewheader .secondary{margin-top:12px}.reviewgrid{grid-template-columns:1fr}.reviewside{position:static;order:-1}.mail{padding:17px}.reviewside .actions{grid-template-columns:1fr 1fr}.actions .right{margin-left:0}.qbuttons .primary{flex:1}.rapid .panel{padding:18px}footer{display:block}.notice{font-size:13px}}
@@ -134,7 +134,7 @@
 .investigation{margin:14px 0 16px;padding:13px;border:1px solid #c9ded8;border-radius:12px;background:#fff}.invest-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}.invest-head h3{margin:0 0 4px;color:#0c6158}.invest-count{border-radius:8px;background:#e6f4ef;color:#16604d;font-weight:700;padding:5px 9px;white-space:nowrap}.invest-list{margin-top:12px;display:grid;gap:8px}.invest-question{background:#f8fbfa;border:1px solid #dce8e4;border-radius:9px;overflow:hidden}.invest-question summary{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:11px 12px;cursor:pointer;list-style:none}.invest-question summary::-webkit-details-marker{display:none}.invest-question summary:after{content:'+';color:#087c72;font-weight:700;font-size:19px}.invest-question[open] summary:after{content:'−'}.invest-question summary span:first-child{flex:1;min-width:0}.invest-question summary small,.invest-question summary b{display:block}.invest-question summary small{color:#5d7379;margin-bottom:3px}.invest-state{color:#0b665a;font-size:11px;font-weight:600;max-width:38%;text-align:right}.invest-content{padding:10px 12px 14px;border-top:1px solid #e0ebe7}.invest-content p{font-size:14px;line-height:1.55}.invest-content select,.invest-content textarea{width:100%;margin-bottom:7px}.invest-content .label{margin-top:8px}.invest-content .error:empty{display:none}.invest-content .actions{gap:8px;margin-top:8px}.invest-content [hidden]{display:none!important}@media(max-width:500px){.investigation{padding:10px}.invest-question summary{padding:10px;gap:7px}.invest-question summary b{font-size:14px}.invest-state{max-width:30%}.invest-content .actions{flex-wrap:wrap}}
 
 </style></head>
-<body><header><div class="brand"><div class="brandmark">AT<span>+</span></div><div><strong>AT CONNECT<span class="dot">.</span></strong><small>Prévention &amp; sécurité</small></div></div><div class="headright"><span class="private"><i></i> <span id="cloud-state">V9.1</span></span><button id="dashboard-nav" class="ghost">Tableau de bord</button><button id="restart" class="ghost">Nouvelle déclaration</button><button id="cloud-auth" class="ghost">Connexion</button></div></header>
+<body><header><div class="brand"><div class="brandmark">AT<span>+</span></div><div><strong>AT CONNECT<span class="dot">.</span></strong><small>Prévention &amp; sécurité</small></div></div><div class="headright"><span class="private"><i></i> <span id="cloud-state">V9.2</span></span><button id="dashboard-nav" class="ghost">Tableau de bord</button><button id="restart" class="ghost">Nouvelle déclaration</button><button id="cloud-auth" class="ghost">Connexion</button></div></header>
 <main id="app"></main><footer><span>AT CONNECT · Version pilote connectée</span><span>Mails non conservés · Registre sécurisé par magasin · Usage réel après validation.</span></footer>
 <div id="toast" role="status" aria-live="polite"></div><script>
 (function(root){
@@ -243,7 +243,7 @@ function report(d){return sections.map((s,si)=>({title:s.title,lines:fields.filt
 function subject(d,store,type){return "Déclaration "+(type==="Bénin"?"accident bénin":type)+" – "+(store||"Magasin non renseigné")+" – "+val(d,"accident")}
 function mail(d,store,type){return "Bonjour,\n\nVeuillez trouver ci-dessous la déclaration "+(type==="Bénin"?"d'accident bénin":type)+" du magasin "+(store||"non renseigné")+".\n\n"+report(d).map((s,i)=>(i+1)+". "+s.title+" :\n"+s.lines.map(l=>"- "+l.label+" : "+l.value).join("\n")).join("\n\n")+"\n\nCordialement,"}
 const norm=s=>String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9 ]/g," ").replace(/\s+/g," ").trim();
-const aliases={identity:["collaborateur","victime","nom fonction secteur"],accident:["date et heure de l'accident","date accident","accident"],number:["numero","numero at","numero declaration"],known:["connaissance des faits","date signalement","signalement"],place:["lieu","lieu precis"],activity:["activite","activite de la victime","activite au moment des faits","activite au moment de l accident","tache","tache en cours","geste","que faisait la victime","que faisait le collaborateur"],facts:["circonstances","circonstances detaillees","circonstances de l accident","circonstances detaillees de l accident","deroulement","deroulement des faits","deroulement de l accident","faits","recit","chronologie","que faisait la victime lors de l accident quand comment et pourquoi"],equipment:["materiel","engin"],equipmentDetail:["precisions materiel"],goods:["marchandises","manipulation"],goodsDetail:["poids","marchandises et poids"],environment:["environnement","ambiance"],third:["tiers"],thirdDetail:["identite tiers"],witness:["temoin","temoins"],witnessDetail:["identite temoins"],injury:["lesions","blessures","nature des lesions"],body:["siege","lateralite","localisation"],aid:["sst","actes sst","soins"],rescue:["secours","secours externes"],rescueCall:["heure appel","appel"],rescueArrival:["arrivee"],rescueDeparture:["depart"],hospital:["chu","hopital","etablissement"],cause:["cause","causes"],immediate:["mesures immediates"],preventive:["mesures preventives","prevention"]};
+const aliases={identity:["collaborateur","victime","nom fonction secteur"],accident:["date et heure de l'accident","date accident","accident","date et heure accident","heure et date de l accident"],number:["numero","numero at","numero declaration","n at","n atj","numero de l at","numero d accident","numero du dossier","n accident","numero atj","numero benin"],known:["connaissance des faits","date signalement","signalement","heure du signalement","date et heure de connaissance des faits","date heure de connaissance des faits"],place:["lieu","lieu precis"],activity:["activite","activite de la victime","activite au moment des faits","activite au moment de l accident","tache","tache en cours","geste","que faisait la victime","que faisait le collaborateur"],facts:["circonstances","circonstances detaillees","circonstances de l accident","circonstances detaillees de l accident","deroulement","deroulement des faits","deroulement de l accident","faits","recit","chronologie","que faisait la victime lors de l accident quand comment et pourquoi"],equipment:["materiel","engin"],equipmentDetail:["precisions materiel"],goods:["marchandises","manipulation"],goodsDetail:["poids","marchandises et poids"],environment:["environnement","ambiance"],third:["tiers"],thirdDetail:["identite tiers"],witness:["temoin","temoins"],witnessDetail:["identite temoins"],injury:["lesions","blessures","nature des lesions"],body:["siege","lateralite","localisation"],aid:["sst","actes sst","soins"],rescue:["secours","secours externes"],rescueCall:["heure appel","appel"],rescueArrival:["arrivee"],rescueDeparture:["depart"],hospital:["chu","hopital","etablissement"],cause:["cause","causes"],immediate:["mesures immediates"],preventive:["mesures preventives","prevention"]};
 function extract(text){
  const d={};const append=(id,value)=>{d[id]=[d[id],value].filter(Boolean).join("\n");};
  for(const raw of String(text).split(/\n+/)){
@@ -734,9 +734,129 @@ const api={CATEGORIES,ROLES,STATUS,EFFECT,validate,summary,choices};if(typeof mo
 </script><script>
 (function(root){
 'use strict';
+const fold=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[’‘]/g,"'").toLowerCase();
+const norm=s=>fold(s).replace(/[^a-z0-9]+/g,' ').trim();
+const tidy=s=>String(s||'').trim().replace(/\s+/g,' ').replace(/^[,;:–-]+\s*|\s*[,;:–-]+$/g,'');
+const aliases={
+ last:['nom','nom de famille','nom du collaborateur','nom de la victime','nom du salarie','nom de l employe'],
+ first:['prenom','prenoms','prenom du collaborateur','prenom de la victime','prenom du salarie','prenom de l employe'],
+ name:['nom prenom','nom et prenom','prenom nom','prenom et nom','identite','identite de la victime','identite du collaborateur','nom complet'],
+ job:['fonction','poste','poste occupe','metier','qualification','fonction de la victime','fonction du collaborateur'],
+ sector:['secteur','rayon','service','departement','secteur d activite','secteur de travail','secteur du collaborateur']
+};
+const labels=new Map(Object.entries(aliases).flatMap(([k,a])=>a.map(x=>[x,k])));
+const labelRE='(?:nom(?: de famille| du collaborateur| de la victime| du salarié)?(?:\\s*(?:et|[/&-])\\s*pr[ée]nom)?|pr[ée]noms?(?:\\s*(?:et|[/&-])\\s*nom)?|identit[ée](?: de la victime| du collaborateur)?|fonction(?: de la victime| du collaborateur)?|poste(?: occupé)?|m[ée]tier|secteur(?: d[’\']activit[ée]| de travail)?|rayon|service|d[ée]partement)';
+function splitLabels(raw){
+ const out=[];
+ for(const rawLine of String(raw||'').split(/\r?\n/)){
+  const line=rawLine.trim();if(!line)continue;
+  const start=line.match(/^[-•]?\s*([^:]{1,80})\s*:/);
+  if(!start||!labels.has(norm(start[1]))){out.push(line);continue;}
+  const re=new RegExp('(?:[,;|]\\s*|\\s+)('+labelRE+')\\s*:', 'giu');
+  // Only a line beginning with an identity label permits splitting further inline labels.
+  const chunks=[];let previous=0;
+  for(const m of line.matchAll(re)){if(m.index<start[0].length)continue;chunks.push(line.slice(previous,m.index).trim());previous=m.index+m[0].indexOf(m[1]);
+  }
+  chunks.push(line.slice(previous).trim());out.push(...chunks.filter(Boolean));
+ }
+ return out;
+}
+const isUnknown=s=>/^(?:non renseigne[e]?|non communique[e]?|inconnu[e]?|sans objet|neant|n a|\?|-)$/i.test(norm(s));
+const forbidden=new Set('le la les un une des du de dans sur en au aux par pour avec sans et puis avant apres pendant hier matin soir aujourd hui salarie salariee collaborateur collaboratrice employe employee victime client cliente temoin temoins collegue agent employes responsable secours pompier pompiers sst monsieur madame accident travail travaille travaillait glisse chute tombe a est avait etait aurait serait personne declare indique signale transportait portait manutention rayon secteur fonction reserve caisse zone magasin service securite transpalette chariot palette carton materiel entreprise equipe'.split(' '));
+function validName(value,capital=false){
+ const v=tidy(value).replace(/^(?:M(?:me|lle)?\.?|Monsieur|Madame)\s+/i,'');
+ const a=v.split(' ');if(a.length<2||a.length>5||!a.every(x=>/^[\p{L}][\p{L}’'\-]*$/u.test(x))||a.some(x=>forbidden.has(fold(x))&&!['de','du','des'].includes(fold(x))))return '';
+ const substantive=a.filter(x=>!['de','du','des','van','ben','el','al'].includes(fold(x)));
+ if(substantive.length<2||capital&&substantive.some(x=>!/^\p{Lu}/u.test(x)))return '';
+ return v;
+}
+const ROLE='(?:employ[ée]e? (?:commerciale?|libre.service|polyvalente?|de rayon|de magasin)|h[oô]t(?:e|esse) de caisse|agent(?:e)? de s[ée]curit[ée]|agent(?:e)? de maintenance|chef(?:fe)? de rayon|responsable(?: de rayon| de secteur)?|manager(?: de rayon)?|pr[ée]parat(?:eur|rice) de commandes|technicien(?:ne)?(?: de maintenance)?|cariste|caissi(?:er|ère)|vendeu(?:r|se)|boucher(?:ère)?|boulang(?:er|ère)|poissonnier(?:ère)?|p[âa]tissier(?:ère)?|magasinier(?:ère)?|[ée]quipier(?:ère)? polyvalent(?:e)?|apprenti(?:e)?|manutentionnaire|coordinateur|coordonnateur|coordinatrice|employ[ée]e?)';
+const ACTION="(?:a\\s+(?:gliss[ée]|chut[ée]|tr[ée]buch[ée]|ressenti|signal[ée]|reçu|eu|heurt[ée]|[ée]t[ée])|s['’]est\\s+(?:bless[ée]e?|coup[ée]e?|cogn[ée]e?|br[ûu]l[ée]e?)|est\\s+(?:tomb[ée]e?|bless[ée]e?)|(?:transportait|portait|d[ée]plaçait|rangeait|travaillait|manipulait|d[ée]chargeait|effectuait|mettait|[ée]tait|occupe|travaille)\\b)";
+const NAME="([\\p{L}][\\p{L}’'\\-]*(?:\\s+[\\p{L}][\\p{L}’'\\-]*){1,4}?)";
+const STOP="(?=\\s*[,;.!?]|\\s+(?:"+ROLE+"|"+ACTION+"|est\\s+"+ROLE+"|du\\s+rayon|au\\s+rayon|du\\s+secteur|affect[ée]e?\\b|victime\\b|[ée]tant\\b)|$)";
+const TITLE='(?:(?:M(?:me|lle)?\\.?|Monsieur|Madame)\\s+)?';
+function scopedInfo(tail){
+ const before=tail.split(new RegExp('\\b'+ACTION,'iu'))[0].slice(0,200);
+ const role=before.match(new RegExp('(?:^|[,;\\s])('+ROLE+')(?=\\b|\\s|$)','iu'));
+ let job=role?tidy(role[1]):'';
+ const sector=before.match(/(?:\b(?:au|du|le|dans le)\s+(?:rayon|secteur|service)|\b(?:affect[ée]e?|rattach[ée]e?)\s+(?:au|à la|dans le)\s*(?:rayon|secteur|service)?|\b(?:rayon|secteur|service)\s*:)\s+([^,;.\n]{2,70})/iu);
+ let area=sector?tidy(sector[1].replace(/\s+(?:et|avec|en)\s+(?:transportant|portant|déplaçant|travaillant|effectuant)\b.*$/iu,'')):'';
+ if(area&&/^(?:un|une|le|la|des)\s+(?:carton|palette|produit)|\b(?:a glissé|chuté|blessé)\b/i.test(area))area='';
+ return {job,sector:area};
+}
+function extract(lines,narrative){
+ const parts={},sources=[],conflicts={},plain=[];
+ const set=(k,v,src)=>{v=tidy(v);if(!v||isUnknown(v))return;
+  if(parts[k]&&norm(parts[k])!==norm(v)){(conflicts[k]??=[parts[k]]);if(!conflicts[k].some(x=>norm(x)===norm(v)))conflicts[k].push(v);}else parts[k]=v;
+  if(!sources.includes(src))sources.push(src);
+ };
+ for(const line of splitLabels(lines.join('\n'))){
+  const m=line.replace(/^[-•]\s*/,'').match(/^([^:]{1,80})\s*:\s*(.+)$/);
+  const k=m&&labels.get(norm(m[1]));if(k){set(k,m[2],line);continue;}
+  plain.push(line);
+ }
+ // Natural-language extraction: a name must be attached to a victim/employee role,
+ // or be an explicit, capitalized subject of the accident narrative.
+ const text=String(narrative??plain.flatMap(line=>{
+  const label=line.match(/^[-•]?\s*([^:]{1,80})\s*:\s*(.+)$/);
+  if(!label||/^\s*(?:le\s+)?\d/.test(line))return [line];
+  const field=norm(label[1]);
+  if(/^(?:recit|faits|circonstances(?: detaillees)?(?: de l accident)?|deroulement(?: des faits)?|chronologie)$/.test(field))return [label[2]];
+  if(/^(?:temoins?|identite temoins?|tiers(?: impliques)?|identite tiers|sst|secours(?: externes)?|actes sst|activite|materiel|engin|marchandises|environnement|cause|mesures(?: immediates| preventives)?|lesions|siege|lieu|date(?: accident)?|connaissance des faits|collaborateur|victime)$/.test(field))return [];
+  return [line];
+ }).join('\n'));
+ const candidates=[];
+ const scoped=new RegExp("(?:\\b(?:la victime est|l['’]accident concerne|accident de)\\s+|\\b(?:le|la|du|de la)\\s+(?:salari[ée]e?|collaborat(?:eur|rice)|employ[ée]e?|victime)\\s+)"+TITLE+NAME+STOP,'giu');
+ for(const m of text.matchAll(scoped)){
+  const preceding=fold(text.slice(Math.max(0,m.index-45),m.index));
+  if(/(?:temoin|sst|secours|tiers|selon|d apres)\s+(?:[a-z]+\s+){0,4}$/.test(preceding))continue;
+  const name=validName(m[1]);if(!name)continue;
+  const tail=text.slice(m.index+m[0].length).split(/\n|(?<=[.!?])\s+/)[0]||'';
+  candidates.push({name,...scopedInfo(tail),source:m[0]+tail});
+ }
+ // A subject at the beginning of a sentence, possibly after its date/time context.
+ const sentences=text.split(/\n|(?<=[!?])\s+|(?<!\bM)(?<!\bMme)\.\s+/iu);
+ for(const sentence of sentences){
+  let s=sentence.trim().replace(/^(?:le\s+)?(?:\d{1,2}[\/.\-]\d{1,2}[\/.\-]\d{4}|\d{1,2}\s+[\p{L}]+\s+\d{4}|hier|ce matin|aujourd['’]hui)(?:\s+(?:à|vers)\s+\d{1,2}\s*(?:h|:)\s*\d{0,2})?\s*(?:,\s*|\s+)/iu,'');
+  const m=s.match(new RegExp('^'+TITLE+NAME+STOP,'iu'));
+  if(!m)continue;
+  const tail=s.slice(m[0].length);
+  // No name from a witness introduction, a role alone, or a sentence without an accident event.
+  if(!new RegExp(ACTION,'iu').test(tail)||!/(?:gliss|chut|tomb|bless|coup|heurt|trébuch|ressenti|cogn|brûl|reçu)/iu.test(tail)||/\b(?:t[ée]moin|sst|a signal[ée] que|a indiqu[ée] que|a vu|a constat[ée]|a re[çc]u un appel)\b/iu.test(tail))continue;
+  const name=validName(m[1],true);if(!name)continue;
+  candidates.push({name,...scopedInfo(tail),source:sentence.trim()});
+ }
+ const distinct=new Map();
+ for(const x of candidates){const k=norm(x.name).split(' ').sort().join(' ');const prev=distinct.get(k);if(!prev)distinct.set(k,x);else distinct.set(k,{...prev,job:prev.job||x.job,sector:prev.sector||x.sector});}
+ if(!parts.name&&!parts.last&&!parts.first){
+  if(distinct.size===1){const x=[...distinct.values()][0];set('name',x.name,x.source);set('job',x.job,x.source);set('sector',x.sector,x.source);}
+  else if(distinct.size>1)conflicts.name=[...distinct.values()].map(x=>x.name);
+ }else{
+  const explicitName=parts.name||[parts.first,parts.last].filter(Boolean).join(' ');
+  const key=s=>norm(s).split(' ').sort().join(' ');
+  const x=[...distinct.values()].find(x=>key(x.name)===key(explicitName));
+  if(x){if(!parts.job)set('job',x.job,x.source);if(!parts.sector)set('sector',x.sector,x.source);}
+ }
+ const name=parts.name||[parts.first,parts.last].filter(Boolean).join(' ');
+ const missing=[];if(!name||(parts.name&&parts.name.trim().split(/\s+/).length<2)||(!parts.name&&(!parts.first||!parts.last)))missing.push('nom et prénom');if(!parts.job)missing.push('fonction');if(!parts.sector)missing.push('secteur');
+ const rows=[];
+ if(parts.name)rows.push('Nom et prénom : '+parts.name);
+ else if(parts.first||parts.last){if(parts.last)rows.push('Nom : '+parts.last);if(parts.first)rows.push('Prénom : '+parts.first);if(!parts.last)rows.push('Nom : Non renseigné');if(!parts.first)rows.push('Prénom : Non renseigné');}
+ else if(parts.job||parts.sector)rows.push('Nom et prénom : Non renseigné');
+ if(rows.length){rows.push('Fonction : '+(parts.job||'Non renseignée'));rows.push('Secteur : '+(parts.sector||'Non renseigné'));}
+ return {lines:plain,value:rows.join('\n'),parts,sources,missing,conflicts};
+}
+const api={extract,splitLabels,validName};
+if(typeof module!=='undefined')module.exports=api;else root.AT_IDENTITY=api;
+})(typeof globalThis!=='undefined'?globalThis:this);
+
+</script><script>
+(function(root){
+'use strict';
 const A=typeof module!=='undefined'?require('./engine'):root.AT;
 const S=typeof module!=='undefined'?require('./stats'):root.AT_STATS;
 const P=typeof module!=='undefined'?require('./prevention'):root.AT_PREVENTION;
+const I=typeof module!=='undefined'?require('./identity'):root.AT_IDENTITY;
 const fold=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[’‘]/g,"'").toLowerCase();
 const norm=s=>fold(s).replace(/[^a-z0-9]+/g,' ').trim();
 const pad=n=>String(n).padStart(2,'0');
@@ -750,17 +870,33 @@ function choice(id,v){const n=norm(v);const field=A.fields.find(f=>f.id===id);if
 }
 function analyze(raw,now=new Date()){
  const text=String(raw||'').trim(), data={}, evidence={}, conflicts={}, explicit={}, lines=text.split(/\n+/);
- const plain=[];
+ const identity=I.extract(lines);const plain=[];
  const offer=(id,value,source,kind='suggéré')=>{
   if(!value)return;
   if(conflicts[id]){if(!conflicts[id].includes(value))conflicts[id].push(value);return;}
   if(data[id]&&data[id]!==value){if(explicit[id]&&kind!=='saisi')return;conflicts[id]=[data[id],value];delete data[id];delete evidence[id];return;}
   data[id]=value;evidence[id]={source,kind};if(kind==='saisi')explicit[id]=true;
  };
- for(const line of lines){const t=line.trim();if(!t)continue;const m=t.replace(/^[-•]\s*/,'').match(/^([^:]{1,120})\s*:\s*(.+)$/);const c=m&&labels[norm(m[1])];if(c){const v=choice(c,m[2]);if(v){offer(c,v,t,'saisi');continue;}}
+ for(const line of identity.lines){const t=line.trim();if(!t)continue;const m=t.replace(/^[-•]\s*/,'').match(/^([^:]{1,120})\s*:\s*(.+)$/);const c=m&&labels[norm(m[1])];if(c){
+  const direct=choice(c,m[2]);if(direct){offer(c,direct,t,'saisi');continue;}
+  if(['witness','third'].includes(c)){
+   const role=m[2].match(/^(?:oui\s*[-–,;:]?\s*)?(interne(?: et externe)?|externe|collègue|client(?:e)?|prestataire)\b\s*[-–,;:]?\s*(.+)$/iu);
+   const end=m[2].match(/^(.+?)\s*[,;–-]\s*(interne|externe|collègue|client(?:e)?|prestataire)\s*$/iu);
+   if(role||end){const r=norm(role?role[1]:end[2]),detail=(role?role[2]:end[1]).trim();const status=r==='interne et externe'?'Oui – interne et externe':['interne','collegue'].includes(r)?'Oui – interne':'Oui – externe';
+    if(detail&&detail!=='et externe'){offer(c,status,t,'saisi');offer(c==='witness'?'witnessDetail':'thirdDetail',detail,t,'saisi');continue;}}
+  }
+  const v=choice(c,m[2]);if(v){offer(c,v,t,'saisi');continue;}}
   const item=A.extract(t);const keys=Object.keys(item);if(keys.length===1&&keys[0]!=='facts'){offer(keys[0],item[keys[0]],t,'saisi');continue;}
   if(m&&/^(circonstances|circonstances detaillees|circonstances de l accident|circonstances detaillees de l accident|deroulement|deroulement des faits|faits|recit|chronologie)$/.test(norm(m[1]))){plain.push(m[2]);continue;}
   plain.push(t);
+ }
+ if(Object.keys(identity.conflicts).length){
+  conflicts.identity=Object.entries(identity.conflicts).flatMap(([k,vals])=>vals.map(v=>({name:'Nom et prénom',first:'Prénom',last:'Nom',job:'Fonction',sector:'Secteur'}[k]||k)+ ' : '+v));delete data.identity;delete evidence.identity;
+ }else if(identity.value){
+  if(data.identity&&explicit.identity&&I.validName(data.identity)&&!identity.parts.name&&!identity.parts.first&&!identity.parts.last){
+   const merged=I.extract(['Nom et prénom : '+data.identity,...identity.sources.filter(x=>/^[^:]+:/.test(x))]);
+   if(merged.value){data.identity=merged.value;evidence.identity={source:[evidence.identity.source,...identity.sources].join(' • '),kind:'suggéré',missing:merged.missing};}
+  }else if(!data.identity){offer('identity',identity.value,identity.sources.join(' • '));if(evidence.identity)evidence.identity.missing=identity.missing;}
  }
  const facts=plain.join('\n');if(facts)offer('facts',facts,facts,'saisi');
  // Extract only from the actual narrative; labeled answers take precedence.
@@ -770,22 +906,34 @@ function analyze(raw,now=new Date()){
  // Only unambiguous date/time near the start of the accident narrative.
  const first=fragments[0]||'';
  const d=first.match(/^\s*(?:le\s+)?(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{4})(?!\d)/i);
+ const months=['janvier','fevrier','mars','avril','mai','juin','juillet','aout','septembre','octobre','novembre','decembre'];
+ const textual=fold(first).match(/^\s*(?:le\s+)?(\d{1,2})(?:er)?\s+(janvier|fevrier|mars|avril|mai|juin|juillet|aout|septembre|octobre|novembre|decembre)\s+(\d{4})\b/);
  const rel=first.match(/^\s*(?:ce matin|cet après-midi|ce soir|aujourd['’]hui|hier(?: matin| soir)?)/i);
  const time=first.match(/^(?:.{0,44}?(?:à|vers)\s+)(\d{1,2})\s*(?:h\s*(\d{2})?|:(\d{2}))(?!\d)/i);
- let date='';if(d){const iso=d[3]+'-'+pad(+d[2])+'-'+pad(+d[1]);if(S.validDate(iso))date=iso;}
+ let date='';if(d||textual){const iso=d?d[3]+'-'+pad(+d[2])+'-'+pad(+d[1]):textual[3]+'-'+pad(months.indexOf(textual[2])+1)+'-'+pad(+textual[1]);if(S.validDate(iso))date=iso;}
  else if(rel)date=parisDay(now,/^hier/i.test(rel[0])?-1:0);
- if((date||time)&&(!d||date)&&(!time||(+time[1]<24&&+(time[2]||time[3]||0)<60))){
+ if((date||time)&&(!(d||textual)||date)&&(!time||(+time[1]<24&&+(time[2]||time[3]||0)<60))){
   const h=time?pad(+time[1])+':'+pad(+(time[2]||time[3]||0)):'';
   const dateText=date?date.split('-').reverse().join('/'):'';
   const v=[dateText,h&&(/\bvers\s+\d/i.test(time[0])?'vers ':'')+h].filter(Boolean).join(' ')+(date&&!h?' ; heure non renseignée':h&&!date?' ; date non renseignée':'')+(rel?' ; date relative à confirmer':'');
   if(v)candidate('accident',v,first);
  }
  const place=first.match(/\b(?:en|dans (?:la|le|les|l['’])\s*|sur (?:le|la)\s+|au\s+)\s*(réserve(?:\s+[\p{L}-]+){0,3}?|rayon\s+[\p{L}-]+|quai(?: de livraison)?|parking|surface de vente|caisse(?:s)?|laboratoire|atelier|zone de réception)(?=\s*[,.;]|\s+(?:un|une|le|la|il|elle|où|en|lors|a|et)\b|$)/iu);
- if(place)candidate('place',place[1],first);
+ if(place){
+  // A stated assignment (job sector) is not proof of the accident location.
+  const prefix=fold(first.slice(Math.max(0,place.index-65),place.index));
+  const roleContext=identity.parts.sector&&norm(place[1]).includes(norm(identity.parts.sector))&&/\b(?:employe|employee|hotesse|agent|manager|caissier|responsable|chef|vendeur)\b/.test(prefix);
+  if(!roleContext)candidate('place',place[1],first);
+  else {const remaining=first.slice(place.index+place[0].length);const at=remaining.match(/\b(?:en|dans (?:la|le|les|l['’])\s*|sur (?:le|la)\s+|au\s+)\s*(réserve(?:\s+[\p{L}-]+){0,3}?|rayon\s+[\p{L}-]+|quai(?: de livraison)?|parking|surface de vente|caisses?|laboratoire|atelier|zone de réception)(?=\s*[,.;]|\s+(?:un|une|le|la|il|elle|où|en|lors|a|et)\b|$)/iu);if(at)candidate('place',at[1],first);}
+ }
  for(const f of fragments){
   // Do not turn negated or hypothetical statements into affirmative fields.
   const n=fold(f),uncertain=/\b(?:aurait|pourrait|semblerait|peut.etre|hypothese|a confirmer)\b/.test(n);
   const event=/\b(?:a glisse|a chute|est tombe|est tombee|s.est blesse|s.est coupe|a trebuch|a heurt|accident|a ressenti|a recu|a eu mal)/.test(n);
+  if(event&&!data.accident&&!explicit.accident&&!uncertain&&!/\b(?:secours|pompiers|samu|signalement|connaissance des faits|temoin)\b/.test(n)){
+   const dt=f.match(/\ble\s+(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{4})\b/i),hr=f.match(/(?:^|\s)(à|vers)\s+(\d{1,2})\s*(?:h\s*(\d{2})?|:(\d{2}))(?!\d)/i);
+   if(dt&&S.validDate(dt[3]+'-'+pad(+dt[2])+'-'+pad(+dt[1]))&&(!hr||(+hr[2]<24&&+(hr[3]||hr[4]||0)<60)))candidate('accident',pad(+dt[1])+'/'+pad(+dt[2])+'/'+dt[3]+(hr?' '+(hr[1].toLowerCase()==='vers'?'vers ':'')+pad(+hr[2])+':'+pad(+(hr[3]||hr[4]||0)):' ; heure non renseignée'),f);
+  }
   const act=f.match(/\b(?:en\s+|alors qu['’](?:il|elle)\s+|pendant qu['’](?:il|elle)\s+)(transportant|portant|déplaçant|manipulant|déchargeant|rangeant|transportait|portait|déplaçait|manipulait|déchargeait|rangeait)\s+((?:un|une|des|du|le|la|les)\s+(?:carton|palette|caisse|colis|sac|marchandise|bouteille|produit|charge|bac)[\p{L}]*(?:\s+(?:de|d['’]|environ|approximativement)\s*\d+(?:[,.]\d+)?\s*kg)?)/iu);
   if(act&&event&&!uncertain&&!/\b(?:ne\s|n'|pas|jamais|sans)\b/.test(n.slice(Math.max(0,act.index-30),act.index+act[0].length))){
    const verbs={transportant:'Transport',portant:'Port',déplaçant:'Déplacement',manipulant:'Manipulation',déchargeant:'Déchargement',rangeant:'Rangement',transportait:'Transport',portait:'Port',déplaçait:'Déplacement',manipulait:'Manipulation',déchargeait:'Déchargement',rangeait:'Rangement'};
@@ -800,6 +948,8 @@ function analyze(raw,now=new Date()){
   else if(/\b(?:les secours externes|les pompiers|le samu)\s+(?:ont ete appeles|a ete appele|sont intervenus)\b/.test(n)&&!uncertain)candidate('rescue','Oui',f);
   const eq=f.match(/\b(?:utilisait|utilise|utilis[eé]\s+|avec|à l['’]aide d['’])\s*(?:un|le)\s+(transpalette manuel|transpalette électrique|chariot élévateur)\b/iu);
   if(eq&&!uncertain&&!/\b(?:ne|pas|sans)\b/.test(n.slice(Math.max(0,eq.index-25),eq.index+eq[0].length)))candidate('equipment',A.fields.find(x=>x.id==='equipment').choices.find(x=>norm(x)===norm(eq[1])),f);
+  const witness=f.match(/(?:^|\b)(?:[Uu]n collègue|[Uu]ne collègue|[Tt]émoin interne)\s*[,–:]?\s+([\p{Lu}][\p{L}’'\-]+(?:\s+[\p{Lu}][\p{L}’'\-]+){1,3})(?=\s*[,.;]|\s+(?:a|est|était|qui)\b|$)/u);
+  if(witness&&!uncertain&&!/\b(?:pas|aucun|aucune|n'a)\b/.test(n)&&I.validName(witness[1],true)&&/\b(?:temoin|a vu|a assiste)\b/.test(n)){candidate('witness','Oui – interne',f);candidate('witnessDetail',witness[1],f);}
   if(/\b(?:aucun temoin|pas de temoin|sans temoin)\b/.test(n))candidate('witness','Non',f);
   else if(/\btemoin(?:s)? interne(?:s)?\b/.test(n)&&!uncertain)candidate('witness','Oui – interne',f);
   else if(/\btemoin(?:s)? externe(?:s)?\b/.test(n)&&!uncertain)candidate('witness','Oui – externe',f);
@@ -1055,7 +1205,7 @@ const $=id=>document.getElementById(id);
 function toast(t){const el=$("toast");el.textContent=t;el.style.display="block";clearTimeout(toast.timer);toast.timer=setTimeout(()=>el.style.display="none",3200)}
 function render(){
  const connected=Q.loggedIn&&Q.stores.length>0;
- $("dashboard-nav").hidden=!connected;$("restart").hidden=!connected;$("cloud-auth").textContent=Q.loggedIn?"Déconnexion":"Connexion";$("cloud-state").textContent=connected?"Connecté · V9.1":Q.loggedIn?"Accès en attente":"Mode test · V9.1";
+ $("dashboard-nav").hidden=!connected;$("restart").hidden=!connected;$("cloud-auth").textContent=Q.loggedIn?"Déconnexion":"Connexion";$("cloud-state").textContent=connected?"Connecté · V9.2":Q.loggedIn?"Accès en attente":"Mode test · V9.2";
  if(!connected&&!(state.view==="dashboard"&&dash.demo)&&!state.isDemo)state.view="auth";
  if(state.view==="auth")authScreen();else if(state.view==="dashboard")dashboard();else if(state.view==="home")home();else if(state.view==="rapid")rapid();else if(state.view==="guided")guided();else review();
 }
@@ -1203,7 +1353,7 @@ for(const mode of ["guided","rapid"])bind("mode-"+mode,()=>{keep();state.mode=mo
 bind("start",()=>{keep();if(!Q.getStore(state.store)){$("home-error").textContent="Indiquez le magasin avant de continuer.";$("store").focus();return;}state.isDemo=false;state.view=state.mode;state.current="identity";state.reviewed=false;const origin=draftEpoch,store=state.store;Q.loadMailSettings(store).then(cfg=>{if(draftEpoch!==origin||state.store!==store||state.isDemo||!Q.loggedIn)return;if(!state.to&&!state.cc){state.to=cfg.to;state.cc=cfg.cc;if($("mail-to")&&!$("mail-to").value)$("mail-to").value=cfg.to;if($("mail-cc")&&!$("mail-cc").value)$("mail-cc").value=cfg.cc;}}).catch(()=>{});render();window.scrollTo(0,0);});
 bind("demo",()=>{state.statId="";state.statSaved=false;state.store="Auchan — Magasin de démonstration";state.type="AT";state.d={...A.demo,activity:"Le colaborateur déchargeait une palette et transportait un carton.",facts:"Le collaborateur a déclaré avoir glissé en transportant un carton, puis être tombé. Le sol etait humide selon un collègue, qui a constaté cet état après les faits. Le lien avec la chute reste à confirmer.",injury:"douleur poignet droit",environment:"sol humide, éclairage ok, pas d'encombrement",immediate:"zone balisée et sol nettoyé"};state.view="review";state.isDemo=true;state.reviewed=false;render();window.scrollTo(0,0)});
 }
-function rapid(){app.innerHTML=`<section class="rapid"><div class="topintro"><div><h1>Racontez l'accident</h1><p>${esc(state.store)} · ${esc(state.type)}</p></div><button id="rapid-back" class="secondary">${state.rapidAnalysed?"Retour au mail":"Retour"}</button></div><div class="panel"><div class="assistant"><div class="avatar">AT</div><div><h3>Mode rapide</h3><span class="small">Analyse locale du récit</span></div></div><p class="hint">Racontez les faits librement, en précisant la tâche, les événements avant l’accident, le déroulement et ce qui s’est passé juste après. Vous pouvez aussi utiliser les libellés « Activité : … » et « Circonstances détaillées : … ». AT CONNECT prépare le mail immédiatement, puis propose uniquement les compléments nécessaires.</p><label for="narrative" class="label">Récit de l'accident</label><textarea id="narrative" lang="fr" spellcheck="true" placeholder="Lieu : réserve fruits et légumes&#10;Date accident : 17/12/2026 10:15&#10;Activité : déchargement d’une palette et déplacement d’un carton.&#10;Circonstances détaillées : décrire le contexte, l’événement déclencheur, le déroulement et la situation juste après.&#10;Témoin : Non&#10;Secours : Non">${esc(state.rapid)}</textarea><div id="rapid-error" class="error" role="alert"></div><div id="rapid-demo-note" class="notice" ${state.isDemo?"":"hidden"}>Exemple fictif : aucune statistique réelle ne sera enregistrée.</div><div class="actions"><button class="primary" id="analyse">Analyser et voir le mail</button><button class="secondary" id="example">Insérer un exemple fictif</button></div><p class="small" style="margin-top:14px">Astuce : vous pouvez utiliser la dictée de votre clavier si elle est autorisée par votre organisation. AT CONNECT n'active pas votre microphone.</p></div></section>`;
+function rapid(){app.innerHTML=`<section class="rapid"><div class="topintro"><div><h1>Racontez l'accident</h1><p>${esc(state.store)} · ${esc(state.type)}</p></div><button id="rapid-back" class="secondary">${state.rapidAnalysed?"Retour au mail":"Retour"}</button></div><div class="panel"><div class="assistant"><div class="avatar">AT</div><div><h3>Mode rapide</h3><span class="small">Analyse locale du récit</span></div></div><p class="hint">Racontez les faits librement, en précisant la tâche, les événements avant l’accident, le déroulement et ce qui s’est passé juste après. Écrivez le nom et le prénom, la fonction et le secteur dans votre récit, même sans libellé. Les éléments manquants restent à préciser. AT CONNECT prépare le mail immédiatement, puis propose uniquement les compléments nécessaires.</p><label for="narrative" class="label">Récit de l'accident</label><textarea id="narrative" lang="fr" spellcheck="true" placeholder="Le 17 décembre 2026 à 10h15, Camille Exemple, employée commerciale au rayon épicerie, a glissé en réserve en transportant un carton de 8 kg. Elle signale une douleur au poignet droit. Aucun témoin ni secours externe. (Exemple fictif)">${esc(state.rapid)}</textarea><div id="rapid-error" class="error" role="alert"></div><div id="rapid-demo-note" class="notice" ${state.isDemo?"":"hidden"}>Exemple fictif : aucune statistique réelle ne sera enregistrée.</div><div class="actions"><button class="primary" id="analyse">Analyser et voir le mail</button><button class="secondary" id="example">Insérer un exemple fictif</button></div><p class="small" style="margin-top:14px">Astuce : vous pouvez utiliser la dictée de votre clavier si elle est autorisée par votre organisation. AT CONNECT n'active pas votre microphone.</p></div></section>`;
 bind("rapid-back",()=>{if(!state.rapidAnalysed)state.rapid=$("narrative").value;state.view=state.rapidAnalysed?"review":"home";render()});
 bind("example",()=>{if((state.rapidAnalysed||Object.keys(state.d).length)&&!window.confirm("Remplacer le brouillon en cours par un exemple fictif ?"))return;state.d={};state.rapidExtracted={};state.smartEvidence={};state.smartConflicts={};state.statEdited=false;state.statMail="Non confirmé";state.rapidAnalysed=false;state.statId="";state.statSaved=false;state.to="";state.cc="";state.reviewed=false;state.mailPrepared=false;$("narrative").value="Collaborateur : Camille Exemple, employé commercial, fruits et légumes (fictif)\nDate accident : 17/12/2026 10:15\nLieu : réserve fruits et légumes\nActivité : déchargement d’une palette et transport d’un carton.\nCirconstances détaillées : Selon le collaborateur, il a glissé pendant le déplacement du carton, puis il a chuté. Il a signalé une douleur au poignet droit juste après. Le sol était humide selon ses propos. L’origine de l’humidité reste inconnue.\nMatériel : Transpalette manuel\nMarchandises : Oui\nTémoin : Non\nSecours : Non";state.isDemo=true;$("rapid-demo-note").hidden=false});
 bind("analyse",()=>{
@@ -1325,12 +1475,13 @@ if(!temporal&&$("answer")&&f.type==="text")$("answer").addEventListener("keydown
 function review(){
 const drafted=draftData(), dd=drafted.data;const stats=A.count(state.d), warnings=A.warnings(state.d), complete=stats.missing.length===0&&Object.keys(state.smartConflicts).length===0&&!A.invalidTemporal(state.d).length;
  if(!state.statEdited&&!state.statSaved){const c=M.classify(state.d,state.type);state.statZone=c.zone;state.statMechanism=c.mechanism;const ident=M.norm(state.d.identity);state.statSector=S.SECTORS.find(x=>x!=="Non renseigné"&&M.norm(x).split(" ").length>1&&ident.includes(M.norm(x)))||(["epicerie","administratif"].find(x=>ident.includes(x))==="epicerie"?"Épicerie":"Non renseigné");}
+ const identityMissing=state.smartEvidence.identity?.missing||[];
  const smartRows=Object.entries(state.smartEvidence).filter(([id,e])=>e.kind==="suggéré"&&A.active(state.d).some(f=>f.id===id)&&state.d[id]).map(([id,e])=>`<button class="v9-evidence" data-smart-edit="${esc(id)}" title="${esc(e.source)}"><span>${esc(A.fields.find(x=>x.id===id).label||A.fields.find(x=>x.id===id).question)}</span><strong>${esc(state.d[id])}</strong><small>À vérifier · modifier</small><span class="v9-source">${esc(e.source.length>135?e.source.slice(0,132)+"…":e.source)}</span></button>`).join("");
  const conflictRows=Object.entries(state.smartConflicts).map(([id,vals])=>`<div class="warning"><b>Contradiction : ${esc(A.fields.find(f=>f.id===id)?.label||id)}</b><p>${esc(vals.join(" / "))}</p><button class="secondary" data-smart-edit="${esc(id)}">Résoudre</button></div>`).join("");
  const missingRows=stats.missing.map(f=>`<button class="v9-missing" data-smart-edit="${esc(f.id)}">${esc(f.question)}</button>`).join("");const letters=E.html(dd,state.store,state.type,{demo:state.isDemo,editable:true});
 app.innerHTML=`<section class="reviewheader"><div><span class="pill">${complete?"Toutes les rubriques traitées":"Déclaration incomplète"}</span><h1 style="margin-top:8px">Vérifiez votre déclaration</h1><p class="lead">Aperçu du mail mis en forme · Relisez les informations avant transmission.</p></div><div class="actions">${state.mode==="rapid"&&state.rapidAnalysed?'<button id="edit-narrative" class="secondary">Modifier le récit</button>':'<button id="backq" class="secondary">Reprendre les questions</button>'}</div></section>
 ${state.mode==="rapid"&&state.rapidAnalysed?`<section class="panel rapid-review-panel"><div class="rapid-review-heading"><div><strong>Récit analysé</strong><p class="small">${complete?"Les réponses sont traitées. Relisez le mail avant transmission.":`${stats.done} réponse(s) reprises · ${stats.missing.length} information(s) à compléter.`}</p></div><span class="pill">${Math.round(stats.done/stats.total*100)} %</span></div><div class="track" role="progressbar" aria-valuenow="${Math.round(stats.done/stats.total*100)}" aria-valuemin="0" aria-valuemax="100"><div class="fill" style="width:${Math.round(stats.done/stats.total*100)}%"></div></div>${!complete?`<div class="actions rapid-review-actions"><button id="rapid-complete" class="primary">Compléter uniquement les informations manquantes</button><button id="rapid-unknown" class="secondary">Indiquer que les autres informations sont inconnues</button></div><p class="small">Aucune information n’est inventée. Les mentions « Non renseigné » restent visibles dans le mail.</p>`:""}<div class="rapid-ai-actions actions"><span id="rapid-ai-status" class="small" role="status" hidden></span><button id="rapid-ai-stop" class="secondary" hidden>Continuer sans attendre la relecture IA</button></div></section>`:""}
-${state.mode==="rapid"&&state.rapidAnalysed?`<section class="panel v9-smart"><h2>Informations reconnues et à vérifier</h2><p class="small">Les éléments extraits du récit sont des propositions : contrôlez-les. Aucun fait absent n’est ajouté.</p>${conflictRows}${smartRows?`<div class="v9-evidence-grid">${smartRows}</div>`:""}${missingRows?`<details class="v9-noprint"><summary>${stats.missing.length} questions restantes · ouvrir la liste</summary><div class="v9-missing-grid">${missingRows}</div></details>`:""}</section>`:""}
+${state.mode==="rapid"&&state.rapidAnalysed?`<section class="panel v9-smart"><h2>Informations reconnues et à vérifier</h2><p class="small">Les éléments extraits du récit sont des propositions : contrôlez-les. Aucun fait absent n’est ajouté.</p>${conflictRows}${identityMissing.length?`<div class="warning"><b>Identité à compléter</b><p>${esc(identityMissing.join(", "))}</p><button class="link" data-smart-edit="identity">Compléter ou vérifier l’identité</button></div>`:""}${smartRows?`<div class="v9-evidence-grid">${smartRows}</div>`:""}${missingRows?`<details class="v9-noprint"><summary>${stats.missing.length} questions restantes · ouvrir la liste</summary><div class="v9-missing-grid">${missingRows}</div></details>`:""}</section>`:""}
 ${preventionReview()}
 <div class="reviewgrid"><article class="panel mail" id="mail"><div class="mailhead"><span class="small">Objet du mail</span><div class="subject">${esc(E.subject(dd,state.store,state.type,state.isDemo))}</div></div><div class="mail-preview">${letters}</div></article>
 <aside class="panel reviewside"><div class="draft-status"><div id="ai-status" role="status"></div><p id="ai-note" class="small"></p><button id="ai-stop" class="link" hidden>Finaliser sans attendre</button></div>
