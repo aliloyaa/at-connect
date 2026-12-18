@@ -1144,7 +1144,7 @@ function extract(lines,narrative){
   const tail=s.slice(m[0].length);
   // No name from a witness introduction, a role alone, or a sentence without an accident event.
   if(!new RegExp(ACTION,'iu').test(tail)||!/(?:gliss|chut|tomb|bless|coup|heurt|trébuch|ressenti|cogn|brûl|reçu)/iu.test(tail)||/\b(?:t[ée]moin|sst|a signal[ée] que|a indiqu[ée] que|a vu|a constat[ée]|a re[çc]u un appel)\b/iu.test(tail))continue;
-  const name=validName(m[1],true);if(!name)continue;
+  const name=validName(m[1],false);if(!name)continue;
   candidates.push({name,...scopedInfo(tail),source:sentence.trim()});
  }
  const distinct=new Map();
@@ -1202,7 +1202,7 @@ function analyze(raw,now=new Date()){
    const before=data[id];let merged=null;
    if(id==='accident'||id==='known'||id==='rescueCall'||id==='rescueArrival')merged=J.mergeClock(before,value);
    else if(id==='place')merged=J.mergePlace(before,value);
-   else if(['witness','third'].includes(id)&&before.startsWith('Oui')&&value.startsWith('Oui'))merged='Oui – interne et externe';
+   else if(['witness','third'].includes(id)&&before.startsWith('Oui')&&value.startsWith('Oui'))merged=norm(before)===norm(value)?before:'Oui – interne et externe';
    else if(['witnessDetail','thirdDetail'].includes(id))merged=J.unique([before,value]).join(' ; ');
    else if(id==='cause'&&J.isCode(before)&&J.isCode(value))merged=J.formattedCause([before,value]);
    else if(id==='cause'&&/^Classification déclarée/.test(before)&&J.isCode(value))merged=before+' ; '+value;
