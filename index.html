@@ -139,7 +139,7 @@
 
 </style></head>
 <body><header><div class="brand"><div class="brandmark">AT<span>+</span></div><div><strong>AT CONNECT<span class="dot">.</span></strong><small>Prévention &amp; sécurité</small></div></div><div class="headright"><span class="private"><i></i> <span id="cloud-state">V9.5</span></span><button id="dashboard-nav" class="ghost">Tableau de bord</button><button id="restart" class="ghost">Nouvelle déclaration</button><button id="cloud-auth" class="ghost">Connexion</button></div></header>
-<main id="app"></main><footer><span>AT CONNECT · Version pilote connectée</span><span>Mails non conservés · Registre sécurisé par magasin · Usage réel après validation.</span></footer>
+<main id="app"></main><footer><span>AT CONNECT · Version pilote · Analyse rapide R3</span><span>Mails non conservés · Registre sécurisé par magasin · Usage réel après validation.</span></footer>
 <div id="toast" role="status" aria-live="polite"></div><script>
 (function(root){
 'use strict';
@@ -1147,6 +1147,12 @@ function extract(lines,narrative){
   const name=validName(m[1],false);if(!name)continue;
   candidates.push({name,...scopedInfo(tail),source:sentence.trim()});
  }
+ // Explicit date/time followed by a comma-delimited victim and occupational role.
+ for(const line of text.split('\n')){
+  const m=line.match(/^\s*(?:le\s+)?\d{1,2}[\/.-]\d{1,2}[\/.-]\d{4}\s+(?:à|vers)\s+\d{1,2}\s*(?:h|:)\s*\d{0,2}\s*,\s*([^,]+),\s*([^,]+),\s*(?:a\s+(?:glissé|chuté|trébuché|ressenti|été blessé)|s['’]est\s+(?:blessé|coupé))/iu);
+  if(!m)continue;
+  const name=validName(m[1]);const info=scopedInfo(m[2]);if(name&&info.job)candidates.push({name,...info,source:line});
+ }
  const distinct=new Map();
  for(const x of candidates){const k=norm(x.name).split(' ').sort().join(' ');const prev=distinct.get(k);if(!prev)distinct.set(k,x);else distinct.set(k,{...prev,job:prev.job||x.job,sector:prev.sector||x.sector});}
  if(!parts.name&&!parts.last&&!parts.first){
@@ -1284,12 +1290,15 @@ function analyze(raw,now=new Date()){
   if(wet&&!uncertain&&!P.negative(n,wet.index,wet.index+wet[0].length))candidate('environment','Sol '+wet[1].toLowerCase()+' (mentionné dans le récit)',f);
   const injury=f.match(/\b(?:signale|a signalé|indique|a déclaré|ressent|a ressenti|a)\s+(?:une\s+|des\s+)?(douleurs?|mal|coupure|brûlure|plaie)\s+(?:au|à la|à l['’]|aux|dans le)\s*(poignet|main|doigt|pied|genou|jambe|cheville|épaule|coude|bras|dos|tête)(?:\s+(droit[e]?|gauche))?\b/iu);
   if(injury&&!uncertain&&!P.negative(n,injury.index,injury.index+injury[0].length)){const name=/^mal$/i.test(injury[1])?'Douleur':injury[1][0].toUpperCase()+injury[1].slice(1).toLowerCase();candidate('injury',name+(/s$/i.test(name)?' signalées dans le récit':' signalée dans le récit'),f);candidate('body',injury[2].toLowerCase()+(injury[3]?' '+injury[3].toLowerCase():''),f);}
-  if(/\b(?:aucun secours externe|pas de secours externes?|secours externes? (?:n'ont pas ete|non) appelle)/.test(n))candidate('rescue','Non',f);
+  if(/\b(?:aucun secours externe|aucun secours exterieur|pas de secours exterieurs?|pas de secours externes?|secours externes? (?:n'ont pas ete|non) appelle)/.test(n))candidate('rescue','Non',f);
   else if(/\b(?:les secours externes|les pompiers|le samu)\s+(?:ont ete appeles|a ete appele|sont intervenus)\b/.test(n)&&!uncertain)candidate('rescue','Oui',f);
   const eq=f.match(/\b(?:utilisait|utilise|utilis[eé]\s+|avec|à l['’]aide d['’])\s*(?:un|le)\s+(transpalette manuel|transpalette électrique|chariot élévateur)\b/iu);
   if(eq&&!uncertain&&!/\b(?:ne|pas|sans)\b/.test(n.slice(Math.max(0,eq.index-25),eq.index+eq[0].length)))candidate('equipment',A.fields.find(x=>x.id==='equipment').choices.find(x=>norm(x)===norm(eq[1])),f);
   const witness=f.match(/(?:^|\b)(?:[Uu]n collègue|[Uu]ne collègue|[Tt]émoin interne)\s*[,–:]?\s+([\p{Lu}][\p{L}’'\-]+(?:\s+[\p{Lu}][\p{L}’'\-]+){1,3})(?=\s*[,.;]|\s+(?:a|est|était|qui)\b|$)/u);
   if(witness&&!uncertain&&!/\b(?:pas|aucun|aucune|n'a)\b/.test(n)&&I.validName(witness[1],true)&&/\b(?:temoin|a vu|a assiste)\b/.test(n)){candidate('witness','Oui – interne',f);candidate('witnessDetail',witness[1],f);}
+  if(!uncertain&&/\b(?:un|une) collegue\s+a\s+(?:assiste|vu)\b/.test(n)&&!/\b(?:pas|aucun|aucune)\b/.test(n))candidate('witness','Oui – interne',f);
+  const hurt=f.match(/\bs['’]est bless[ée]e?\s+(?:au|à la|à l['’]|aux)\s*(poignet|main|doigt|pied|genou|jambe|cheville|épaule|coude|bras|dos|tête)(?:\s+(droit[e]?|gauche))?\b/iu);
+  if(hurt&&!uncertain&&!P.negative(n,hurt.index,hurt.index+hurt[0].length))candidate('body',hurt[1].toLowerCase()+(hurt[2]?' '+hurt[2].toLowerCase():''),f);
   if(/\b(?:aucun temoin|pas de temoin|sans temoin)\b/.test(n))candidate('witness','Non',f);
   else if(/\btemoin(?:s)? interne(?:s)?\b/.test(n)&&!uncertain)candidate('witness','Oui – interne',f);
   else if(/\btemoin(?:s)? externe(?:s)?\b/.test(n)&&!uncertain)candidate('witness','Oui – externe',f);
