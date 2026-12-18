@@ -635,13 +635,13 @@ function composeLink(mailTo,mailSubject,mailBody){
  const query=['subject='+encode(String(mailSubject||'').replace(/[\r\n]+/g,' '))];
  if(cc.length)query.push('cc='+encode(cc.join(',')));
  if(mailBody!==undefined)query.push('body='+encode(String(mailBody).replace(/\r\n|\r|\n/g,'\r\n')));
- return 'mailto:'+path+'?'+query.join('&');
+ return 'https://outlook.office.com/mail/deeplink/compose?'+['to='+encode(to.join(';')),...query].join('&');
 }
 function composePlan(mailTo,mailSubject,mailBody,preferRich=false){
  const header=composeLink(mailTo,mailSubject);
  if(header.length>MAILTO_LIMIT)throw Error('Les destinataires et l’objet sont trop longs pour ouvrir directement Outlook. Réduisez la liste ou utilisez le brouillon de secours.');
  const full=composeLink(mailTo,mailSubject,mailBody);
- const paste=preferRich||full.length>MAILTO_LIMIT;
+ const paste=true; // Keep accident details out of browser URLs.
  return {url:paste?header:full,paste,tooLong:full.length>MAILTO_LIMIT};
 }
 function eml(d,store,type,demo=false,mailTo={}){
@@ -1839,7 +1839,7 @@ ${warnings.map(w=>`<div class="warning">${esc(w)}</div>`).join("")}
 <p class="small send-help">Ouvre un nouveau message dans votre messagerie par défaut avec les destinataires et l’objet. Si le mail est long, son contenu est copié automatiquement pour éviter une coupure : il suffit de le coller dans le message.</p>
 <button id="email-rich" class="secondary outlook-send outlook-rich" disabled>Ouvrir Outlook avec la mise en forme</button>
 <p class="small send-help">Copie le mail avec ses couleurs et ses rubriques, puis ouvre Outlook : collez le contenu dans le corps du message.</p>
-<div id="outlook-result" class="mail-ready" role="status" hidden><strong id="outlook-result-title"></strong><p id="outlook-result-text"></p><p class="small">Si Outlook ne s’ouvre pas, choisissez-le comme application de messagerie par défaut. <a href="https://outlook.office.com/mail/" target="_blank" rel="noopener noreferrer">Ouvrir Outlook Web</a>.</p></div>
+<div id="outlook-result" class="mail-ready" role="status" hidden><strong id="outlook-result-title"></strong><p id="outlook-result-text"></p><p class="small">Si Outlook ne s’ouvre pas, vérifiez votre connexion Microsoft 365 et autorisez les fenêtres contextuelles. <a href="https://outlook.office.com/mail/" target="_blank" rel="noopener noreferrer">Ouvrir Outlook Web</a>.</p></div>
 <div id="mail-ready" class="mail-ready" role="status" ${state.mailPrepared?"":"hidden"}><strong>Brouillon de secours préparé</strong><p>Ouvrez le fichier téléchargé dans Outlook.</p></div></div>
 <div class="stat-panel"><h3>Tableau de bord du magasin</h3>${state.isDemo?'<p class="small">Ce cas fictif ne sera pas ajouté au registre réel.</p><button id="stat-demo" class="secondary" type="button">Voir le tableau de bord de démonstration</button>':`<p class="small">Classifiez l’accident pour le suivi du magasin. Les renseignements nominatifs du mail ne sont pas conservés.</p><label class="label" for="stat-zone">Zone</label><select id="stat-zone">${opt(S.ZONES,state.statZone)}</select><label class="label" for="stat-mechanism">Mécanisme</label><select id="stat-mechanism">${opt(S.MECHANISMS,state.statMechanism)}</select><label class="label" for="stat-follow">Mesures de prévention</label><select id="stat-follow">${opt(S.FOLLOW,state.statFollow)}</select><label class="label" for="stat-sector">Secteur</label><select id="stat-sector">${opt(S.SECTORS,state.statSector)}</select><label class="label" for="stat-mail">Transmission Outlook</label><select id="stat-mail">${opt(S.MAILS,state.statMail)}</select><p class="small">Sélectionnez « Envoi confirmé » uniquement après avoir envoyé le message dans Outlook. Le brouillon ne déclenche aucun comptage.</p><button id="stat-save" class="secondary" disabled>${state.statSaved?"Mettre à jour la statistique":"Enregistrer dans le tableau de bord"}</button><div id="stat-message" role="status" data-kind="${state.statSaved?"ok":""}">${state.statSaved?"Déclaration déjà comptabilisée.":""}</div>`}</div>
 <details class="other-exports"><summary>Autres formats et impression</summary><div class="actions mail-actions"><button id="copy" class="secondary" disabled>Copier le mail mis en forme</button><button id="copy-subject" class="secondary" disabled>Copier l’objet</button><button id="print" class="secondary" disabled>Imprimer / PDF</button><button id="download" class="secondary" disabled>Télécharger (.txt)</button><button id="eml" class="secondary" disabled>Télécharger un brouillon .eml (secours)</button></div></details><p class="small" style="margin-top:16px">Aucun envoi automatique. Les destinataires du brouillon restent locaux ; seuls les défauts volontairement configurés par le gestionnaire sont synchronisés.</p>${state.isDemo?'<div class="notice">Cas fictif — ne pas transmettre comme déclaration réelle.</div>':""}</aside></div>`;
@@ -1904,7 +1904,7 @@ bind("download",()=>{if(!approved())return;saveFile(full(),"text/plain;charset=u
 bind("print",()=>{if(approved())window.print()});
 let openingOutlook=false;
 function launchMailto(url){
- const a=document.createElement("a");a.href=url;a.style.display="none";document.body.appendChild(a);try{a.click();}finally{a.remove();}
+ const a=document.createElement("a");a.href=url;a.target="_blank";a.rel="noopener noreferrer";a.style.display="none";document.body.appendChild(a);try{a.click();}finally{a.remove();}
 }
 async function openOutlook(preferRich){
  if(!approved()||openingOutlook)return;
