@@ -139,18 +139,18 @@
 
 </style></head>
 <body><header><div class="brand"><div class="brandmark">AT<span>+</span></div><div><strong>AT CONNECT<span class="dot">.</span></strong><small>Prévention &amp; sécurité</small></div></div><div class="headright"><span class="private"><i></i> <span id="cloud-state">V9.5</span></span><button id="dashboard-nav" class="ghost">Tableau de bord</button><button id="restart" class="ghost">Nouvelle déclaration</button><button id="cloud-auth" class="ghost">Connexion</button></div></header>
-<main id="app"></main><footer><span>AT CONNECT · Version pilote · V3.2 Mail direct</span><span>Mails non conservés · Registre sécurisé par magasin · Usage réel après validation.</span></footer>
+<main id="app"></main><footer><span>AT CONNECT · Version pilote · V4 · Analyse contextuelle</span><span>Mails non conservés · Registre sécurisé par magasin · Usage réel après validation.</span></footer>
 <div id="toast" role="status" aria-live="polite"></div><script>
 (function(root){
 'use strict';
-// AT CONNECT V8.3. Local, explainable risk signals; not a causality or medical classifier.
+// AT CONNECT V4. Local contextual analysis; never a causality or medical classifier.
 // Guidance is based on the INRS accident-analysis approach and prioritizes source/collective controls.
 const SOURCE='https://www.inrs.fr/demarche/analyse-accidents-travail/ce-qu-il-faut-retenir.html';
-const normalize=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[’'–—-]/g,' ').replace(/[^a-z0-9\n.,;!?/: -]/g,' ').replace(/ +/g,' ').trim();
+const normalize=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/œ/g,'oe').replace(/æ/g,'ae').replace(/[’'–—-]/g,' ').replace(/[^a-z0-9\n.,;!?/: -]/g,' ').replace(/ +/g,' ').trim();
 const fields=[['facts','Circonstances',6],['activity','Activité',3],['environment','Environnement',4],['equipment','Matériel',2],['equipmentDetail','Précisions matériel',3],['goodsDetail','Marchandises',2],['injury','Lésions signalées',2],['body','Siège des lésions',1],['place','Lieu',1],['cause','Analyse saisie',4]];
 // A positive match is a cue to verify, never a proof. Specific cues and source controls are prioritized.
 const rules=[
-{id:'projection-eye',title:'Projection de liquide dans l’œil',terms:[/\b(?:projet\w*|projection|eclabouss\w*)\b.{0,90}\b(?:oeil|œil|yeux|oculaire)\b/g],direct:'Identifier le liquide et le mécanisme de projection.',upstream:'Vérifier l’état du conditionnement et les conditions de manipulation.',now:'Vérifier les premiers soins effectués et la prise en charge adaptée au produit.',tech:'Examiner les conditionnements endommagés et la prévention des projections.',org:'Revoir les consignes de manipulation et de signalement.',check:'Contrôler les mesures retenues.'},
+{id:'projection-eye',title:'Projection de liquide dans l’œil',terms:[/\b(?:projet\w*|projection|eclabouss\w*)\b.{0,75}\b(?:dans|sur|vers|au niveau de)\s+(?:l |les |un |son |ses )?(?:oeil|yeux|zone oculaire)\b|\bprojection oculaire\b/g],direct:'Identifier le liquide et le mécanisme de projection.',upstream:'Vérifier l’état du conditionnement et les conditions de manipulation.',now:'Vérifier les premiers soins effectués et la prise en charge adaptée au produit.',tech:'Examiner les conditionnements endommagés et la prévention des projections.',org:'Revoir les consignes de manipulation et de signalement.',check:'Contrôler les mesures retenues.'},
 {id:'slip',title:'Glissade / trébuchement',terms:[/\bgliss(?:e|er|ade|ant|ait|ent|ee|es)?\b/g,/\btrebuch\w*/g,/\bsol\s+(?:est\s+|etait\s+)?(?:tres\s+)?(?:mouille|humide|glissant|gras|sale|irregulier)\w*/g,/\bplain pied\b/g,/\b(?:flaque|obstacle|encombrement)\w*/g],direct:'Examiner si l’état du sol, un obstacle, le cheminement ou le changement d’adhérence a contribué à la perte d’équilibre.',upstream:'Vérifier l’origine de la situation (fuite, fréquence de contrôle des allées, entretien, contraintes de circulation) et les dispositions déjà en place.',now:'Sécurisation de la zone de déplacement et signalement/traitement de l’anomalie par l’équipe compétente.',tech:'Supprimer la source de salissure, de fuite ou d’encombrement et adapter le revêtement ou le cheminement si nécessaire.',org:'Revoir les contrôles d’état des sols, le signalement des anomalies et le traitement des zones à risque.',check:'Contrôler la disparition de l’anomalie et l’efficacité des contrôles de passage.'},
 {id:'handling',title:'Manutention / effort physique',terms:[/\bmanutention\s+manuelle\b/g,/\b(?:soulev\w*|port(?:er|ait|ant|age)|transport(?:er|ait|ant)|tir(?:er|ait|ant)|pouss(?:er|ait|ant))\b(?:\s+[a-z0-9-]+){0,4}\s+(?:carton|colis|charge|palette|caisse|sac|bac|marchandise|chariot|transpalette|poids|produit)s?\b/g,/\b(?:carton|charge|sac|colis)\s+(?:lourd\w*|de\s+\d+(?:[.,]\d+)?\s*kg)\b/g,/\b(?:faux mouvement|torsion|effort (?:important|brutal)|posture contraignante|lumbago|lombalgie|douleur(?:s)? (?:au |dans le )dos)\b/g],direct:'Examiner les caractéristiques de la charge, le geste, les distances, l’espace disponible et l’adéquation de l’aide à la manutention.',upstream:'Vérifier la préparation de la tâche : implantation, poids et conditionnement, aides disponibles, effectifs, cadence et consignes applicables.',now:'Mise en attente de la manutention concernée si le risque persistait et vérification de la disponibilité d’un moyen adapté par l’encadrement.',tech:'Réduire les manutentions manuelles à la source en adaptant les flux, hauteurs de prise/dépose, conditionnements et équipements d’aide.',org:'Réexaminer l’organisation du réapprovisionnement, la répartition des charges et les conditions réelles de travail avec les salariés.',check:'Observer une situation de travail comparable et vérifier la réduction des efforts et des déplacements.'},
 {id:'cut',title:'Coupure / piqûre / objet tranchant',terms:[/\b(?:coupure|cutter|lame|couteau|ciseaux|verre casse|bris de verre|tesson|piqure|objet tranchant)\w*/g,/\b(?:s est coupe\w*|s est pique\w*)\b/g],direct:'Rechercher le contact avec l’objet ou l’outil et les circonstances de son utilisation ou de sa manipulation.',upstream:'Vérifier le choix de l’outil, son état, la méthode de déballage/nettoyage, le rangement et les protections adaptées à la tâche.',now:'Isolement de l’objet dangereux ou du matériel concerné et traitement sécurisé de la zone par les personnes compétentes.',tech:'Privilégier un outil ou un conditionnement moins exposant aux parties tranchantes et revoir les dispositifs de protection adaptés.',org:'Organiser le contrôle des outils, le rangement et les modalités de collecte des déchets coupants ; compléter par information et protections adaptées.',check:'Vérifier que le matériel choisi réduit effectivement l’exposition lors des tâches réelles.'},
@@ -169,20 +169,58 @@ const rules=[
 {id:'fallunknown',title:'Chute — mécanisme à préciser',terms:[/\b(?:chute|chut\w*|tombe\w*)\b/g],direct:'Préciser le type de chute, le niveau de départ, le déroulement et les circonstances constatées avant d’en rechercher les causes.',upstream:'Recueillir les informations manquantes sur le lieu, la tâche, le matériel et l’environnement.',now:'Signalement et sécurisation de la zone si un danger subsiste.',tech:'Adapter les aménagements après identification du mécanisme et des facteurs contributifs.',org:'Examiner les conditions de travail et les mesures existantes avec les personnes concernées.',check:'Vérifier les facteurs identifiés et l’efficacité des actions après décision.'}
 ];
 const generic={id:'general',title:'Analyse factuelle complémentaire',direct:'Reconstituer le déroulement et établir les faits nécessaires à l’accident à partir des observations et des témoignages disponibles.',upstream:'Examiner la tâche réelle, l’organisation, le matériel et l’environnement ; rechercher les facteurs en amont sans présumer une faute individuelle.',now:'Vérification de la sécurisation de la situation concernée et signalement aux interlocuteurs compétents selon les procédures internes.',tech:'Sélectionner, après analyse, une solution qui supprime le risque à la source ou privilégie une protection collective adaptée.',org:'Réexaminer les dispositions existantes avec les équipes, inscrire les actions validées au suivi de prévention et prévoir un responsable et une échéance.',check:'Définir un critère d’efficacité et programmer un contrôle après mise en œuvre.'};
-function ignoredLine(s){return /^(?:point non etabli|hypothese a verifier|point a verifier|point a examiner|piste a verifier|mesure proposee|action proposee|mesure realisee declaree|mesure immediate a envisager|a etudier|action a prevoir|non renseigne|sans objet)\b/i.test(s.trim());}
-function fragments(value){return normalize(value).split('\n').filter(s=>!ignoredLine(s)).map(s=>s.replace(/^element constate .*?\s*:\s*/, '').replace(/^element rapporte .*?\s*:\s*/, 'selon le declarant ')).flatMap(s=>s.split(/[;.!?]|,(?=\s)|\b(?:mais|cependant|en revanche|toutefois)\b/g)).map(s=>s.trim()).filter(Boolean);}
-function negative(s,index,end){const before=s.slice(0,index).trim().split(/\s+/).slice(-9).join(' '),after=s.slice(end).trim().split(/\s+/).slice(0,5).join(' ');
- // Do not turn explicit negations into event cues. 'Pas seulement' is not a negation of the cue.
+function ignoredLine(s){return /^(?:point non etabli|point a verifier|point a examiner|piste a verifier|mesure proposee|action proposee|mesure realisee declaree|mesure immediate a envisager|controle d efficacite propose|a etudier|action a prevoir|non renseigne|sans objet)\b/i.test(s.trim());}
+function fragments(value){return normalize(value).split('\n').filter(s=>!ignoredLine(s)).map(s=>s.replace(/^element constate .*?\s*:\s*/, '').replace(/^element rapporte .*?\s*:\s*/, 'selon le declarant ')).flatMap(s=>s.split(/[;!?]|\.(?!\d)/g)).flatMap(sentence=>{
+ const clauses=sentence.split(/,(?=\s)|\b(?:mais|cependant|en revanche|toutefois|puis|ensuite|alors que)\b/g).map(x=>x.trim()).filter(Boolean);
+ // Carry explicit introductory source over the following comma-delimited clause.
+ const source=clauses.length>1&&/^(?:selon|d apres|de l avis de)\b/.test(clauses[0]);
+ if(source)for(let k=1;k<clauses.length;k++)clauses[k]='selon le declarant '+clauses[k];
+ return clauses;
+ }).map(s=>s.trim()).filter(Boolean);}
+function negative(s,index,end){s=String(s||'');const before=s.slice(0,index).trim().replace(/[’']/g,' ').split(/\s+/).slice(-9).join(' '),after=s.slice(end).trim().replace(/[’']/g,' ').split(/\s+/).slice(0,6).join(' '),term=s.slice(index,end);
+ // Explicit exclusions local to the cue, not negation in an unrelated earlier clause.
  if(/\bpas seulement\b/.test(before))return false;
- if(/\b(?:aucun(?:e|s|es)?|sans|ni|absence de|absence d|pas de|pas d|pas un|pas une|jamais de|non implique)\b(?:\s+[a-z0-9-]+){0,4}$/.test(before))return true;
+ if(/^(?:n\s+|ne\s+)(?:[a-z0-9-]+\s+){0,4}(?:pas|jamais)\b/.test(after))return true;
+ if(/^(?:non (?:implique\w*|constate\w*|signale\w*|observe\w*|present\w*)|absent\w*|exclu\w*)\b/.test(after))return true;
+ if(/\b(?:aucun(?:e|s|es)?|sans|ni|absence de|absence d|pas de|pas d|pas un|pas une|jamais de|non implique)\b(?:\s+[a-z0-9-]+){0,2}$/.test(before)&&!/\b(?:il|elle|victime|collaborateur|a|est|avait)\b/.test(before.split(/\b(?:aucun(?:e|s|es)?|sans|ni|absence de|absence d|pas de|pas d|pas un|pas une|jamais de|non implique)\b/).pop()))return true;
  if(/\b(?:n|ne)\s+(?:[a-z0-9-]+\s+){0,3}(?:pas|jamais)\b(?:\s+[a-z0-9-]+){0,2}$/.test(before))return true;
  if(/\b(?:pas|jamais)\b(?:\s+[a-z0-9-]+){0,1}$/.test(before))return true;
- if(/^(?:n|ne)\s+(?:[a-z0-9-]+\s+){0,3}(?:pas|jamais)\b/.test(after))return true;
- if(/^(?:non (?:implique\w*|constate\w*|signale\w*|observe\w*|present\w*)|absent\w*)\b/.test(after))return true;
+ if(/\b(?:n|ne)\s+(?:[a-z0-9-]+\s+){0,3}(?:pas|jamais)\b/.test(term))return true;
  return false;
 }
-function uncertain(s){return /\b(?:aurait|auraient|serait|possibl\w*|hypothese|suppos\w*|a confirmer|non confirme|a verifier|incertain\w*|selon|declare\w*|rapporte\w*|signale\w*)\b/.test(s);}
-function signals(rule,d){const evidence=[];for(const [field,label,weight] of fields){const found=new Map();for(const frag of fragments(d[field])){for(const re of rule.terms){for(const m of frag.matchAll(re)){const term=m[0];if(negative(frag,m.index,m.index+term.length))continue;const qual=uncertain(frag);if(!found.has(term)||found.get(term)&&!qual)found.set(term,qual);}}}if(found.size){const entries=[...found];evidence.push({field,label,terms:entries.slice(0,4).map(([term,reported])=>({term,reported})),weight,reported:entries.every(([,x])=>x)});}}return evidence;}
+function uncertain(s){return /\b(?:aurait|auraient|serait|seraient|pourrait|pourraient|semblerait|possibl\w*|hypothese|suppos\w*|a confirmer|non confirme\w*|a verifier|incertain\w*|peut etre|risque de|risquait de|a failli|failli|eviter|pour prevenir|si jamais)\b/.test(s);}
+function reported(s){return /\b(?:selon|declare\w*|rapporte\w*|signale\w*|d apres|temoignage)\b/.test(s);}
+function proposed(s){return /\b(?:il faut|il faudrait|devrait|doivent|a prevoir|a envisager|a mettre en place|proposition|mesure preventive|recommand\w*|prevoir|envisager|pour eviter|afin d eviter)\b/.test(s);}
+const eventPatterns={
+ 'projection-eye':/\b(?:projet\w*|projection|eclabouss\w*)\b.{0,75}\b(?:dans|sur|vers|au niveau de)\s+(?:l |les |un |son |ses )?(?:oeil|yeux|zone oculaire)\b|\bprojection oculaire\b/g,
+ slip:/\b(?:a glisse|ont glisse|a trebuch\w*|avoir trebuch\w*|a derape|glissade|chute de plain pied|perdu l equilibre)\b/g,
+ handling:/\b(?:faux mouvement|torsion|effort (?:important|brutal)|lumbago|lombalgie|douleur(?:s)? (?:au |dans le )dos)\b/g,
+ cut:/\b(?:s est coupe\w*|s est pique\w*|a ete coupe\w*|coupure|piqure|plaie)\b/g,
+ vehicle:/\b(?:collision|heurt\w*|percute\w*|ecras\w*)\b.{0,50}\b(?:engin|transpalette|chariot|gerbeur|vehicule)\b|\b(?:engin|transpalette|chariot|gerbeur|vehicule)\b.{0,50}\b(?:a heurt\w*|a percute\w*|a ecrase\w*)\b/g,
+ 'manual-cart':/\b(?:heurt\w*|percute\w*|coinc\w*|ecras\w*)\b.{0,50}\b(?:roll|transpalette manuel|chariot manuel)\b/g,
+ fallheight:/\b(?:chute de hauteur|chute d un escabeau|chute d une echelle|(?:tombe\w*|chut\w*) (?:d un|de l) escabeau|(?:tombe\w*|chut\w*) (?:d une|de l) echelle|tombe\w* du quai)\b/g,
+ fallobject:/\b(?:chute d objet|chute de marchandises|chute de carton|chute de palette|(?:objet|carton|palette|produit|article|marchandise|bouteille|colis)s? (?:est |sont |a |ont )?tombe\w*|effondr\w*)\b/g,
+ pinch:/\b(?:s est coinc\w*|s est pinc\w*|a ete coinc\w*|a ete ecras\w*|coincement|ecrasement)\b/g,
+ impact:/\b(?:a heurt\w*|a ete heurt\w*|s est cogn\w*|a ete percut\w*|a percute\w*|choc)\b/g,
+ heat:/\b(?:s est brul\w*|a ete brul\w*|brulure)\b/g,
+ chemical:/\b(?:projection chimique|contact avec (?:le |un )?produit chimique|inhalation|irritation)\b/g,
+ electric:/\b(?:electris\w*|electrocut\w*|choc electrique|contact electrique)\b/g,
+ violence:/\b(?:a ete agress\w*|s est fait agress\w*|agression|altercation|coups portes|menace\w*|insulte\w*)\b/g,
+ road:/\b(?:accident de trajet|accident de circulation|collision routiere)\b/g,
+ repetitive:/\b(?:douleur\w*.{0,55}gestes? repetiti\w*|douleur\w*.{0,55}posture contraignante)\b/g,
+ fallunknown:/\b(?:a chute|est tombe\w*|chute)\b/g
+};
+function contextStatus(rule,frag,m,field){
+ if(negative(frag,m.index,m.index+m[0].length))return 'excluded';
+ if(proposed(frag))return 'proposal';
+ if(uncertain(frag))return 'hypothesis';
+ const direct=field==='facts'&&eventPatterns[rule.id]&&[...frag.matchAll(eventPatterns[rule.id])].some(x=>!negative(frag,x.index,x.index+x[0].length));
+ return direct?(reported(frag)?'reported':'event'):'context';
+}
+const statusWeight={event:4,reported:3,context:2,hypothesis:1,proposal:0,excluded:0};
+function signals(rule,d){const evidence=[];for(const [field,label,weight] of fields){const found=new Map();for(const frag of fragments(d[field])){for(const re of rule.terms){for(const m of frag.matchAll(re)){const term=m[0],status=contextStatus(rule,frag,m,field);if(!statusWeight[status])continue;if(!found.has(term)||statusWeight[status]>statusWeight[found.get(term)])found.set(term,status);}}}if(found.size){const entries=[...found];evidence.push({field,label,terms:entries.slice(0,4).map(([term,status])=>({term,status,reported:status==='reported'||status==='hypothesis'})),weight,reported:entries.every(([,x])=>x==='reported'||x==='hypothesis')});}}return evidence;}
+function directEvidence(evidence){return evidence.some(e=>e.terms.some(t=>t.status==='event'||t.status==='reported'));}
+function contextualNotes(d={}){const counts={excluded:new Set(),hypothesis:new Set(),proposal:new Set()};for(const field of ['facts','activity','environment','injury','cause'])for(const frag of fragments(d[field]))for(const rule of rules)for(const re of rule.terms)for(const m of frag.matchAll(re)){const status=contextStatus(rule,frag,m,field);if(counts[status])counts[status].add(rule.title);}return Object.fromEntries(Object.entries(counts).map(([k,v])=>[k,[...v]]));}
 // More specific wording when the record actually contains a distinctive cue.
 function refine(r,evidence){const terms=evidence.flatMap(e=>e.terms.map(t=>t.term)).join(' ');const extra={};
  if(r.id==='slip'&&/sol\s+.*(?:humide|mouille|gras|glissant)|flaque/.test(terms))Object.assign(extra,{direct:'Vérifier où et quand l’humidité ou la perte d’adhérence a été constatée, et si elle a contribué à la glissade signalée.',upstream:'Rechercher l’origine éventuelle de l’humidité (déversement, nettoyage, fuite, condensation ou autre) à partir des constats ; vérifier les modalités de contrôle, balisage et traitement.',tech:'Identifier puis traiter la source de l’humidité ou de la perte d’adhérence ; examiner si le revêtement et les cheminements sont adaptés.',org:'Revoir les contrôles des sols et le circuit de signalement puis de traitement des zones humides ; préciser qui intervient et dans quelles conditions.'});
@@ -191,14 +229,19 @@ function refine(r,evidence){const terms=evidence.flatMap(e=>e.terms.map(t=>t.ter
  else if(r.id==='cut'&&/cutter|lame|couteau|ciseaux/.test(terms))Object.assign(extra,{direct:'Vérifier le geste de coupe, le type et l’état de l’outil et la position de la main ou de l’objet au moment des faits.',tech:'Étudier un outil de coupe adapté et moins exposant, ainsi qu’un support ou aménagement réduisant le contact avec la lame.',org:'Revoir la mise à disposition, le contrôle, le rangement et les modalités d’utilisation des outils de coupe.'});
  if(r.id==='handling'&&/kg|carton|charge|soulev/.test(terms))Object.assign(extra,{direct:'Préciser le poids réel, la prise du colis, les hauteurs de prise/dépose, l’effort, la fréquence et le moyen de manutention utilisé.',tech:'Réduire le port et les prises manuelles par l’adaptation des conditionnements, des hauteurs, des circuits et des aides à la manutention.'});
  return {...r,...extra};}
-function analyze(d={},kind='AT'){const raw=String(d.facts||'');const clean=raw.split(/\s+La victime a-t['’ ]*elle|\s+-\s+(?:activit[eé] de la victime|mat[eé]riel impliqu[eé]|ambiance de travail|manipulation de marchandises|t[eé]moin\s*:|natures? des l[eé]sions)/i)[0].trim();d={facts:clean,activity:String(d.activity||'').includes('?')?'':d.activity,injury:String(d.injury||'').includes('?')?'':d.injury,body:d.body};const matches=[];for(const rule of rules){const evidence=signals(rule,d),score=evidence.reduce((n,e)=>n+e.weight+(e.terms.length>1?1:0),0);if(score<2)continue;matches.push({...refine(rule,evidence),evidence,score,level:evidence.some(e=>['facts','cause'].includes(e.field))?'Événement évoqué dans le récit':'Facteur de contexte à examiner'});}
- if(matches.some(r=>['slip','fallheight','fallobject'].includes(r.id)))matches.splice(matches.findIndex(r=>r.id==='fallunknown')<0?matches.length:matches.findIndex(r=>r.id==='fallunknown'),1);
- if(matches.some(r=>r.id==='vehicle')){const i=matches.findIndex(r=>r.id==='impact');if(i>=0&&matches[i].score<=matches.find(r=>r.id==='vehicle').score)matches.splice(i,1);}
- if(kind==='ATJ'&&!matches.some(r=>r.id==='road'))matches.push({...rules.find(r=>r.id==='road'),evidence:[{field:'type',label:'Type de déclaration',terms:[{term:'ATJ — trajet',reported:false}],weight:2,reported:false}],score:2,level:'Trajet déclaré — mécanisme à préciser'});
- if(matches.some(r=>r.id==='projection-eye')){for(let i=matches.length-1;i>=0;i--)if(matches[i].id!=='projection-eye'&&!matches[i].evidence.some(e=>e.field==='facts'&&e.terms.some(t=>/gliss|trebuch|chut|coupure|s.est coupe|collision|heurt|brulure/.test(t.term))))matches.splice(i,1);}
- matches.sort((a,b)=>(b.id==='projection-eye'?100:b.score)-(a.id==='projection-eye'?100:a.score));return {risks:matches.slice(0,5),all:matches,groups:matches.length?[...matches.slice(0,5),generic]:[generic],source:SOURCE};}
+function analyze(d={},kind='AT'){const raw=String(d.facts||'');const clean=raw.split(/\s+La victime a-t['’ ]*elle|\s+-\s+(?:activit[eé] de la victime|mat[eé]riel impliqu[eé]|ambiance de travail|manipulation de marchandises|t[eé]moin\s*:|natures? des l[eé]sions)/i)[0].trim();
+ // Respect active fields, ignore questionnaire prompts and do not infer injury from prevention.
+ const data={...d,facts:clean};for(const [field] of fields)if(String(data[field]||'').includes('?'))data[field]=String(data[field]).split('\n').filter(l=>!l.includes('?')).join('\n');
+ if(data.equipment==='Aucun matériel')data.equipmentDetail='';if(data.goods!=='Oui')data.goodsDetail='';
+ const matches=[];for(const rule of rules){const all=signals(rule,data),evidence=all.map(e=>({...e,terms:e.terms.filter(t=>t.status!=='hypothesis')})).filter(e=>e.terms.length);const direct=directEvidence(evidence);const score=evidence.reduce((n,e)=>n+e.weight+(e.terms.length>1?1:0),0)+(direct?20:0);if(score<2)continue;
+ matches.push({...refine(rule,evidence),evidence,score,direct,level:direct?(evidence.some(e=>e.terms.some(t=>t.status==='event'))?'Événement décrit — à vérifier':'Événement rapporté — à confirmer'):'Facteur de contexte à examiner'});}
+ if(matches.some(r=>['slip','fallheight','fallobject'].includes(r.id)&&r.direct)){const i=matches.findIndex(r=>r.id==='fallunknown');if(i>=0)matches.splice(i,1);}
+ if(matches.some(r=>r.id==='vehicle'&&r.direct)){const i=matches.findIndex(r=>r.id==='impact');if(i>=0&&matches[i].score<=matches.find(r=>r.id==='vehicle').score)matches.splice(i,1);}
+ if(kind==='ATJ'&&!matches.some(r=>r.id==='road'))matches.push({...rules.find(r=>r.id==='road'),evidence:[{field:'type',label:'Type de déclaration',terms:[{term:'ATJ — trajet',reported:false,status:'context'}],weight:2,reported:false}],score:2,direct:false,level:'Trajet déclaré — mécanisme à préciser'});
+ // Relevance first, with no automatic removal of a distinct co-occurring event.
+ matches.sort((a,b)=>Number(b.direct)-Number(a.direct)||b.score-a.score);return {risks:matches.slice(0,5),all:matches,groups:matches.length?[...matches.slice(0,5),generic]:[generic],notes:contextualNotes(data),source:SOURCE};}
 function stageItems(d,kind,stage){const a=analyze(d,kind);return a.groups.map(r=>({id:r.id,title:r.title,level:r.level||'Méthode d’analyse',evidence:r.evidence||[],items:stage==='cause'?[{id:r.id+'-direct',label:'Facteur direct / scénario',text:r.direct,insert:'Point à vérifier (facteur direct) : '+r.direct},{id:r.id+'-upstream',label:'Facteur en amont / organisation',text:r.upstream,insert:'Point à examiner (facteur en amont) : '+r.upstream}]:stage==='immediate'?[{id:r.id+'-now',label:'À confirmer comme réalisée',text:r.now,insert:'Mesure réalisée déclarée : '+r.now,planned:'Mesure immédiate à envisager (non réalisée ou non confirmée) : '+r.now}]:[{id:r.id+'-technical',label:'Priorité : agir sur la source / protection collective',text:r.tech,insert:'Mesure proposée : '+r.tech},{id:r.id+'-organization',label:'Organisation et suivi',text:r.org,insert:'Mesure proposée : '+r.org},{id:r.id+'-check',label:'Vérification de l’efficacité',text:r.check,insert:'Contrôle d’efficacité proposé : '+r.check}]}));}
-const api={analyze,stageItems,normalize,negative,SOURCE};if(typeof module!=='undefined')module.exports=api;else root.AT_PREVENTION=api;
+const api={analyze,stageItems,normalize,negative,fragments,uncertain,proposed,SOURCE};if(typeof module!=='undefined')module.exports=api;else root.AT_PREVENTION=api;
 })(typeof globalThis!=='undefined'?globalThis:this);
 
 </script><script>
@@ -1216,6 +1259,7 @@ function analyze(raw,now=new Date()){
    else if(id==='cause'&&/^Classification déclarée/.test(before)&&J.isCode(value))merged=before+' ; '+value;
    else if(id==='cause'&&J.isCode(before)&&/^Classification déclarée/.test(value))merged=value+' ; '+before;
    else if(norm(before)===norm(value)&&id!=='number')merged=before;
+     if(!merged&&id==='body'){const a=norm(before),b=norm(value);const side=x=>x.match(/\b(?:droit[e]?|gauche|bilateral[e]?)\b/)?.[0]?.replace(/^droite$/,'droit').replace(/^bilaterale$/,'bilateral');if((a.startsWith(b+' ')||b.startsWith(a+' '))&&(!side(a)||!side(b)||side(a)===side(b)))merged=a.length>=b.length?before:value;}
    if(merged){data[id]=merged;evidence[id]={source:[evidence[id]?.source,source].filter(Boolean).join(' • '),kind:explicit[id]||kind==='saisi'?'saisi':kind};if(kind==='saisi')explicit[id]=true;return;}
    conflicts[id]=[before,value];delete data[id];delete evidence[id];return;
   }
@@ -1276,7 +1320,7 @@ function analyze(raw,now=new Date()){
  }
  for(const f of fragments){
   // Do not turn negated or hypothetical statements into affirmative fields.
-  const n=fold(f),uncertain=/\b(?:aurait|pourrait|semblerait|peut.etre|hypothese|a confirmer)\b/.test(n);
+  const n=fold(f),uncertain=P.uncertain(P.normalize(f))||P.proposed(P.normalize(f));
   const event=/\b(?:a glisse|a chute|est tombe|est tombee|s.est blesse|s.est coupe|a trebuch|a heurt|accident|a ressenti|a recu|a eu mal)/.test(n);
   if(event&&!data.accident&&!explicit.accident&&!uncertain&&!/\b(?:secours|pompiers|samu|signalement|connaissance des faits|temoin)\b/.test(n)){
    const dt=f.match(/\ble\s+(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{4})\b/i),hr=f.match(/(?:^|\s)(à|vers)\s+(\d{1,2})\s*(?:h\s*(\d{2})?|:(\d{2}))(?!\d)/i);
@@ -1290,22 +1334,24 @@ function analyze(raw,now=new Date()){
   }
   const wet=f.match(/\bsol\s+(?:était\s+|est\s+)?(humide|mouillé|glissant|sec)\b/iu);
   if(wet&&!uncertain&&!P.negative(n,wet.index,wet.index+wet[0].length))candidate('environment','Sol '+wet[1].toLowerCase()+' (mentionné dans le récit)',f);
-  const injury=f.match(/\b(?:signale|a signalé|indique|a déclaré|ressent|a ressenti|a)\s+(?:une\s+|des\s+)?(douleurs?|mal|coupure|brûlure|plaie)\s+(?:au|à la|à l['’]|aux|dans le)\s*(poignet|main|doigt|pied|genou|jambe|cheville|épaule|coude|bras|dos|tête)(?:\s+(droit[e]?|gauche))?\b/iu);
+  const injury=f.match(/\b(?:signale|a signalé|indique|a déclaré|ressent|a ressenti|a)\s+(?:une\s+|des\s+)?(douleurs?|mal|coupure|brûlure|plaie)\s+(?:au|à la|à l['’]|aux|dans le)\s*(poignet|main|doigt|pied|genou|jambe|cheville|épaule|coude|bras|dos|tête|œil|oeil|yeux|visage|hanche|nuque|thorax|avant-bras|mollet|cuisse)(?:\s+(droit[e]?|gauche))?(?![\p{L}])/iu);
   if(injury&&!uncertain&&!P.negative(n,injury.index,injury.index+injury[0].length)){const name=/^mal$/i.test(injury[1])?'Douleur':injury[1][0].toUpperCase()+injury[1].slice(1).toLowerCase();candidate('injury',name+(/s$/i.test(name)?' signalées dans le récit':' signalée dans le récit'),f);candidate('body',injury[2].toLowerCase()+(injury[3]?' '+injury[3].toLowerCase():''),f);}
-  if(/\b(?:aucun secours externe|aucun secours exterieur|pas de secours exterieurs?|pas de secours externes?|secours externes? (?:n'ont pas ete|non) appelle)/.test(n))candidate('rescue','Non',f);
+  if(!uncertain&&/\b(?:aucun secours externe|aucun secours exterieur|pas de secours exterieurs?|pas de secours externes?|secours externes? (?:n'ont pas ete|non) appelle)/.test(n))candidate('rescue','Non',f);
   else if(/\b(?:les secours externes|les pompiers|le samu)\s+(?:ont ete appeles|a ete appele|sont intervenus)\b/.test(n)&&!uncertain)candidate('rescue','Oui',f);
   const eq=f.match(/\b(?:utilisait|utilise|utilis[eé]\s+|avec|à l['’]aide d['’])\s*(?:un|le)\s+(transpalette manuel|transpalette électrique|chariot élévateur)\b/iu);
   if(eq&&!uncertain&&!/\b(?:ne|pas|sans)\b/.test(n.slice(Math.max(0,eq.index-25),eq.index+eq[0].length)))candidate('equipment',A.fields.find(x=>x.id==='equipment').choices.find(x=>norm(x)===norm(eq[1])),f);
   const witness=f.match(/(?:^|\b)(?:[Uu]n collègue|[Uu]ne collègue|[Tt]émoin interne)\s*[,–:]?\s+([\p{Lu}][\p{L}’'\-]+(?:\s+[\p{Lu}][\p{L}’'\-]+){1,3})(?=\s*[,.;]|\s+(?:a|est|était|qui)\b|$)/u);
   if(witness&&!uncertain&&!/\b(?:pas|aucun|aucune|n'a)\b/.test(n)&&I.validName(witness[1],true)&&/\b(?:temoin|a vu|a assiste)\b/.test(n)){candidate('witness','Oui – interne',f);candidate('witnessDetail',witness[1],f);}
   if(!uncertain&&/\b(?:un|une) collegue\s+a\s+(?:assiste|vu)\b/.test(n)&&!/\b(?:pas|aucun|aucune)\b/.test(n))candidate('witness','Oui – interne',f);
-  const hurt=f.match(/\bs['’]est bless[ée]e?\s+(?:au|à la|à l['’]|aux)\s*(poignet|main|doigt|pied|genou|jambe|cheville|épaule|coude|bras|dos|tête)(?:\s+(droit[e]?|gauche))?\b/iu);
+  const hurt=f.match(/\bs['’]est bless[ée]e?\s+(?:au|à la|à l['’]|aux)\s*(poignet|main|doigt|pied|genou|jambe|cheville|épaule|coude|bras|dos|tête|œil|oeil|yeux|visage|hanche|nuque|thorax|avant-bras|mollet|cuisse)(?:\s+(droit[e]?|gauche))?(?![\p{L}])/iu);
   if(hurt&&!uncertain&&!P.negative(n,hurt.index,hurt.index+hurt[0].length))candidate('body',hurt[1].toLowerCase()+(hurt[2]?' '+hurt[2].toLowerCase():''),f);
-  if(/\b(?:aucun temoin|pas de temoin|sans temoin)\b/.test(n))candidate('witness','Non',f);
-  else if(/\btemoin(?:s)? interne(?:s)?\b/.test(n)&&!uncertain)candidate('witness','Oui – interne',f);
-  else if(/\btemoin(?:s)? externe(?:s)?\b/.test(n)&&!uncertain)candidate('witness','Oui – externe',f);
-  if(/\b(?:aucun tiers|pas de tiers|sans tiers)\b/.test(n))candidate('third','Non',f);
-  if(/\b(?:aucun (?:materiel|engin)|sans (?:materiel|engin))\b/.test(n))candidate('equipment','Aucun matériel',f);
+  // A projection alone is an exposure, not a lesion: keep the injury and its site unfilled unless explicitly described.
+  const noInjury=f.match(/\b(?:aucune|pas de)\s+(?:lésion|blessure)s?\s+(?:signalée|constatée|visible)s?\b/iu);if(!uncertain&&noInjury)candidate('injury',noInjury[0][0].toUpperCase()+noInjury[0].slice(1)+' (selon le récit)',f);
+  if(/\b(?:aucun temoin|pas de temoin|sans temoin)\b/.test(n)&&!uncertain)candidate('witness','Non',f);
+  else if(/\btemoin(?:s)? interne(?:s)?\b/.test(n)&&!uncertain&&!/\b(?:aucun|aucune|pas de|sans)\b/.test(n))candidate('witness','Oui – interne',f);
+  else if(/\btemoin(?:s)? externe(?:s)?\b/.test(n)&&!uncertain&&!/\b(?:aucun|aucune|pas de|sans)\b/.test(n))candidate('witness','Oui – externe',f);
+  if(!uncertain&&/\b(?:aucun tiers|pas de tiers|sans tiers)\b/.test(n))candidate('third','Non',f);
+  if(!uncertain&&/\b(?:aucun (?:materiel|engin)|sans (?:materiel|engin))\b/.test(n))candidate('equipment','Aucun matériel',f);
   if(/\b(?:le|un) sst\b.{0,26}\b(?:pris en charge|prise en charge)\b|\bprise en charge par (?:le|un) sst\b/.test(n)&&!uncertain&&!/\b(?:pas|sans|n'a)\b/.test(n))candidate('aid','Prise en charge par un SST (actes à préciser)',f);
  }
  // Any contradictory explicit choices must be resolved by the declarant.
@@ -1313,13 +1359,28 @@ function analyze(raw,now=new Date()){
 }
 function classify(d,type){const p=norm(d.place),zone=type==='ATJ'?'Trajet hors magasin':/\b(reserve|stockage)\b/.test(p)?'Réserve / stockage':/\b(quai|reception|livraison)\b/.test(p)?'Quai / réception':/\b(caisse|caisses|accueil)\b/.test(p)?'Caisses / accueil':/\b(parking|exterieur)\b/.test(p)?'Parking / extérieur':/\b(laboratoire|atelier)\b/.test(p)?'Laboratoire / atelier':/\b(rayon|surface de vente|allee)\b/.test(p)?'Surface de vente':/\b(bureaux|locaux sociaux)\b/.test(p)?'Bureaux / locaux sociaux':'Non renseignée';
  const map={slip:'Glissade / chute de plain-pied',handling:'Manutention / effort physique',cut:'Coupure / piqûre',impact:'Choc / collision',fallheight:'Chute de hauteur',fallobject:'Choc / collision',heat:'Brûlure',violence:'Agression / violence',road:'Circulation / trajet',vehicle:'Engin / équipement','manual-cart':'Engin / équipement',pinch:'Engin / équipement',repetitive:'Manutention / effort physique'};
- const r=P.analyze(d,type).risks;
- const f=fold(d.facts);const directPatterns={slip:/\b(?:a glisse|a trebuch|chute de plain pied)\b/g,cut:/\b(?:s.est coupe|a ete coupe|s.est pique)\b/g,fallheight:/\b(?:chute de hauteur|est tombe d.un escabeau|est tombe d.une echelle)\b/g,fallobject:/\b(?:objet|carton|colis|bouteille|palette)\b.{0,25}\b(?:est tombe|est tombee|a chute)\b/g,impact:/\b(?:a heurte|a ete heurte|s.est cogne)\b/g,heat:/\b(?:s.est brule|a ete brule)\b/g,violence:/\b(?:a ete agresse|s.est fait agresser)\b/g};
- const priorities=Object.entries(directPatterns).filter(([id,re])=>r.some(x=>x.id===id)&&[...f.matchAll(re)].some(m=>!P.negative(f,m.index,m.index+m[0].length))).map(([id])=>map[id]).filter(Boolean);
- const mechanism=priorities.length===1?priorities[0]:priorities.length>1?'Non renseigné':r.length&&map[r[0].id]?map[r[0].id]:'Non renseigné';
+ const r=P.analyze(d,type).all;
+ // A context-only mention must never become the statistical accident mechanism.
+ const direct=r.filter(x=>x.direct);const mechanismFor=x=>x.id==='fallunknown'?'Non renseigné':map[x.id]||'Autre';let candidates=[...new Set(direct.map(mechanismFor))];
+ if(direct.some(x=>x.id==='projection-eye'))candidates=[...new Set(direct.filter(x=>x.id!=='chemical'||!direct.some(y=>y.id==='projection-eye')).map(mechanismFor))];
+ const mechanism=candidates.length===1?candidates[0]:'Non renseigné';
  return {zone,mechanism};
 }
-const api={analyze,classify,parisDay,choice,norm};if(typeof module!=='undefined')module.exports=api;else root.AT_SMART=api;
+function crossChecks(d={}){
+ const narrative=analyze(d.facts||''),out=[];
+ const binary=v=>/^oui\b/.test(norm(v))?'yes':/^non$/.test(norm(v))?'no':null;
+ const labels={witness:'Témoin',rescue:'Secours externes',third:'Tiers impliqué',goods:'Manipulation de marchandises'};
+ for(const [id,label] of Object.entries(labels)){
+  const a=binary(d[id]),b=binary(narrative.data[id]);
+  if(a&&b&&a!==b)out.push(label+' : la réponse et le récit semblent incompatibles. Vérifiez le contexte et les sources.');
+  else if(narrative.conflicts[id]&&new Set(narrative.conflicts[id].map(binary).filter(Boolean)).size>1)out.push(label+' : le récit contient des réponses opposées à vérifier.');
+ }
+ const none=v=>/^(?:aucune?(?: (?:lesion|blessure|douleur)s?)?|pas de (?:lesion|blessure|douleur)s?)\b/.test(norm(v));
+ const actual=v=>/^(?:douleur|coupure|brulure|plaie|irritation|mal)\b/.test(norm(v));
+ if(none(d.injury)&&actual(narrative.data.injury)||actual(d.injury)&&none(narrative.data.injury))out.push('Lésions : une absence de lésion et une lésion ou douleur signalée apparaissent dans le dossier. Vérifiez la chronologie et les sources.');
+ return out;
+}
+const api={analyze,classify,parisDay,choice,norm,crossChecks};if(typeof module!=='undefined')module.exports=api;else root.AT_SMART=api;
 })(typeof globalThis!=='undefined'?globalThis:this);
 
 </script><script>
@@ -1350,7 +1411,7 @@ const status={observed:'Élément constaté',reported:'Élément rapporté',unkn
 const prefixes=Object.values(status);
 function questions(d={},type='AT'){
  const a=P.analyze(d,type);
- const groups=a.risks.length?a.risks.slice(0,3):[a.groups[0]];
+ const direct=a.risks.filter(r=>r.direct);const groups=direct.length?direct.slice(0,3):a.risks.length?a.risks.slice(0,2):[a.groups[0]];
  return groups.flatMap(r=>(topics[r.id]||topics.general).map(([id,title,question])=>({id:r.id+'-'+id,risk:r.title,title,question})));
 }
 function parse(raw,q){
@@ -1557,7 +1618,7 @@ const $=id=>document.getElementById(id);
 function toast(t){const el=$("toast");el.textContent=t;el.style.display="block";clearTimeout(toast.timer);toast.timer=setTimeout(()=>el.style.display="none",3200)}
 function render(){
  const connected=Q.loggedIn&&Q.stores.length>0;
- $("dashboard-nav").hidden=!connected;$("restart").hidden=!connected;$("cloud-auth").textContent=Q.loggedIn?"Déconnexion":"Connexion";$("cloud-state").textContent=connected?"Connecté · V9.5":Q.loggedIn?"Accès en attente":"Mode test · V9.5";
+ $("dashboard-nav").hidden=!connected;$("restart").hidden=!connected;$("cloud-auth").textContent=Q.loggedIn?"Déconnexion":"Connexion";$("cloud-state").textContent=connected?"Connecté · V4":Q.loggedIn?"Accès en attente":"Mode test · V9.5";
  if(!connected&&!(state.view==="dashboard"&&dash.demo)&&!state.isDemo)state.view="auth";
  if(state.view==="auth")authScreen();else if(state.view==="dashboard")dashboard();else if(state.view==="home")home();else if(state.view==="rapid")rapid();else if(state.view==="guided")guided();else review();
 }
@@ -1823,10 +1884,12 @@ function localIntelligenceReview(){
  const unknown= A.active(d).filter(f=>d[f.id]===A.U).length;
  const rows=chronology.map(x=>'<li><strong>'+esc(x[0])+' :</strong> '+esc(x[1])+'</li>').join('');
  const checks=priorities.map(x=>'<li>'+esc(x[1])+'</li>').join('');
- const risks=a.risks.map(x=>'<li>'+esc(x.title)+' — mécanisme possible à vérifier, non cause établie.</li>').join('');
- return '<details class="panel at-intel-fold"><summary><strong>Synthèse et informations manquantes</strong></summary><p class="small">Analyse par règles métier, sans appel IA externe. Les éléments ci-dessous ne constituent pas une conclusion d’enquête.</p><h4>Chronologie déclarée</h4>'+(rows?'<ul>'+rows+'</ul>':'<p>Aucun repère temporel renseigné.</p>')+'<h4>Informations prioritaires manquantes</h4>'+(checks?'<ul>'+checks+'</ul>':'<p>Aucun champ prioritaire vide détecté.</p>')+'<p class="small">'+unknown+' réponse(s) explicitement inconnue(s) ; elles ne sont pas des faits établis.</p><h4>Pistes de prévention</h4>'+(risks?'<ul>'+risks+'</ul>':'<p>Analyse générale nécessaire.</p>')+'<p class="small">Avant envoi : vérifier les faits rapportés, les sources et les actions réellement effectuées. Ne pas attribuer de responsabilité sans enquête.</p></details>';
+ const risks=a.risks.map(x=>'<li><strong>'+esc(x.title)+'</strong> — '+esc(x.level)+'.</li>').join('');
+ const notes=a.notes||{};const noteRows=[['Hypothèses / risques potentiels',notes.hypothesis],['Mentions explicitement exclues',notes.excluded],['Mesures ou consignes proposées',notes.proposal]].filter(x=>x[1]?.length).map(x=>'<p class="small"><strong>'+esc(x[0])+':</strong> '+esc(x[1].join(' · '))+'</p>').join('');
+
+ return '<details class="panel at-intel-fold"><summary><strong>Synthèse contextuelle V4</strong></summary><p class="small">Analyse locale : distingue les événements décrits ou rapportés, le contexte, les hypothèses et les propositions. Rien n’est validé automatiquement.</p><h4>Chronologie déclarée</h4>'+(rows?'<ul>'+rows+'</ul>':'<p>Aucun repère temporel renseigné.</p>')+'<h4>Informations prioritaires manquantes</h4>'+(checks?'<ul>'+checks+'</ul>':'<p>Aucun champ prioritaire vide détecté.</p>')+'<p class="small">'+unknown+' réponse(s) explicitement inconnue(s) ; elles ne sont pas des faits établis.</p><h4>Pistes de prévention</h4>'+(risks?'<ul>'+risks+'</ul>':'<p>Analyse générale nécessaire.</p>')+noteRows+'<p class="small">Avant envoi : vérifier les faits rapportés, les sources et les actions réellement effectuées. Ne pas attribuer de responsabilité sans enquête.</p></details>';
 }
-function preventionReview(){const a=P.analyze(state.d,state.type);return `<div class="at-intel-wrap"><style>.at-intel-wrap{display:grid;gap:12px;min-width:0;max-width:100%;overflow-wrap:anywhere;margin:16px 0}.at-intel-wrap>.panel{margin:0;padding:16px;min-width:0}.at-intel-wrap summary{cursor:pointer;line-height:1.5}.at-intel-wrap details[open]>summary{margin-bottom:12px}.at-intel-wrap .prevent-risk-list,.at-intel-wrap .actions{display:flex;flex-wrap:wrap;gap:8px}.at-intel-wrap .prevent-review-title{flex-wrap:wrap}@media(max-width:700px){.at-intel-wrap .actions button{width:100%}}</style>`+localIntelligenceReview()+localCauseTree()+localLegalReview()+`<section class="panel prevent-review"><div class="prevent-review-title"><div><h3>Assistant d’analyse &amp; prévention</h3><p class="small">${a.risks.length?"Pistes issues des indices du dossier, à vérifier avant décision.":"Aucun risque précis détecté : l’assistant propose une méthode d’analyse générale."}</p></div><span class="prevent-tag">${a.risks.length?`${a.risks.length} piste(s) ciblée(s)`:"Général"}</span></div>${a.risks.length?`<div class="prevent-risk-list">${a.risks.map(r=>`<span class="prevent-chip">${esc(r.title)}</span>`).join("")}</div>`:""}<div class="actions prevent-review-actions"><button class="secondary" id="prevent-cause">Enquête guidée &amp; causes</button><button class="secondary" id="prevent-immediate">Mesures immédiates</button><button class="primary" id="prevent-preventive">Mesures préventives</button></div><p class="small">L’assistant ne valide ni une cause, ni une action. Vous choisissez les propositions qui figurent dans le mail.</p></section></div>`;}
+function preventionReview(){const a=P.analyze(state.d,state.type);return `<div class="at-intel-wrap"><style>.at-intel-wrap{display:grid;gap:12px;min-width:0;max-width:100%;overflow-wrap:anywhere;margin:16px 0}.at-intel-wrap>.panel{margin:0;padding:16px;min-width:0}.at-intel-wrap summary{cursor:pointer;line-height:1.5}.at-intel-wrap details[open]>summary{margin-bottom:12px}.at-intel-wrap .prevent-risk-list,.at-intel-wrap .actions{display:flex;flex-wrap:wrap;gap:8px}.at-intel-wrap .prevent-review-title{flex-wrap:wrap}@media(max-width:700px){.at-intel-wrap .actions button{width:100%}}</style>`+localIntelligenceReview()+localCauseTree()+localLegalReview()+`<section class="panel prevent-review"><div class="prevent-review-title"><div><h3>Assistant d’analyse &amp; prévention</h3><p class="small">${a.risks.length?"Pistes issues des indices du dossier, à vérifier avant décision.":"Aucun risque précis détecté : l’assistant propose une méthode d’analyse générale."}</p></div><span class="prevent-tag">${a.risks.length?`${a.risks.length} piste(s) ciblée(s)`:"Général"}</span></div>${a.risks.length?`<div class="prevent-risk-list">${a.risks.map(r=>`<span class="prevent-chip">${esc(r.title)} <small>· ${esc(r.direct?'événement':'contexte')}</small></span>`).join("")}</div>`:""}<div class="actions prevent-review-actions"><button class="secondary" id="prevent-cause">Enquête guidée &amp; causes</button><button class="secondary" id="prevent-immediate">Mesures immédiates</button><button class="primary" id="prevent-preventive">Mesures préventives</button></div><p class="small">L’assistant ne valide ni une cause, ni une action. Vous choisissez les propositions qui figurent dans le mail.</p></section></div>`;}
 function guided(){
 const f=field(), a=active(), idx=a.findIndex(x=>x.id===f.id), stats=A.count(state.d), percent=Math.round(stats.done/stats.total*100), sec=A.sections[f.section];state.current=f.id;state.choice=f.type==="choice"?(f.choices.includes(state.d[f.id])?state.d[f.id]:""):"";
 const nav=A.sections.map((s,i)=>{const ff=a.filter(x=>x.section===i);const done=ff.every(x=>A.answered(state.d,x.id));return `<button class="sectionbtn ${i===f.section?"active":""} ${done?"done":""}" data-section="${i}" aria-label="${esc(s.title)}"><span class="stepnum">${done?"✓":i+1}</span><span>${esc(s.short)}</span></button>`}).join("");
@@ -1851,7 +1914,7 @@ const show=()=>{commitCurrent();showReview()};bind("preview",show);bind("preview
 if(!temporal&&$("answer")&&f.type==="text")$("answer").addEventListener("keydown",ev=>{if(ev.key==="Enter"){ev.preventDefault();goNext($("answer").value)}});
 }
 function review(){
-const drafted=draftData(), dd=drafted.data;const stats=A.count(state.d), warnings=A.warnings(state.d), complete=stats.missing.length===0&&Object.keys(state.smartConflicts).length===0&&!A.invalidTemporal(state.d).length;
+const drafted=draftData(), dd=drafted.data;const stats=A.count(state.d), warnings=[...A.warnings(state.d),...M.crossChecks(state.d)], complete=stats.missing.length===0&&Object.keys(state.smartConflicts).length===0&&!A.invalidTemporal(state.d).length;
  if(!state.statEdited&&!state.statSaved){const c=M.classify(state.d,state.type);state.statZone=c.zone;state.statMechanism=c.mechanism;const ident=M.norm(state.d.identity);state.statSector=S.SECTORS.find(x=>x!=="Non renseigné"&&M.norm(x).split(" ").length>1&&ident.includes(M.norm(x)))||(["epicerie","administratif"].find(x=>ident.includes(x))==="epicerie"?"Épicerie":"Non renseigné");}
  const identityMissing=state.smartEvidence.identity?.missing||[];
  const smartRows=Object.entries(state.smartEvidence).filter(([id,e])=>e.kind==="suggéré"&&A.active(state.d).some(f=>f.id===id)&&state.d[id]).map(([id,e])=>`<button class="v9-evidence" data-smart-edit="${esc(id)}" title="${esc(e.source)}"><span>${esc(A.fields.find(x=>x.id===id).label||A.fields.find(x=>x.id===id).question)}</span><strong>${esc(state.d[id])}</strong><small>À vérifier · modifier</small><span class="v9-source">${esc(e.source.length>135?e.source.slice(0,132)+"…":e.source)}</span></button>`).join("");
