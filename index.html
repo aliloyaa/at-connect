@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="AT CONNECT — assistant de déclaration des accidents du travail"><title>AT CONNECT V5 | Déclaration d'accident</title><style>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="AT CONNECT — assistant de déclaration des accidents du travail"><title>AT CONNECT V5.1 | Déclaration d'accident</title><style>
 :root{--ink:#172b3a;--navy:#173b50;--muted:#60747d;--teal:#007b72;--teal2:#00665f;--border:#dce5e6;--bg:#f4f7f7;--white:#fff;--light:#e9f5f2;--danger:#a24726;--radius:15px;--shadow:0 12px 30px #152b3720}
 *{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--bg);font:16px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,input,textarea,select{font:inherit}button{cursor:pointer;border:none;border-radius:9px;font-weight:650;padding:11px 16px;transition:background .15s,transform .15s}button:active{transform:translateY(1px)}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #65bdb2;outline-offset:3px}button:disabled{opacity:.5;cursor:not-allowed}.primary{background:var(--teal);color:white}.primary:hover{background:var(--teal2)}.secondary{background:white;color:var(--navy);border:1px solid var(--border)}.secondary:hover,.ghost:hover{background:#e8f0f0}.ghost{color:var(--navy);background:transparent;padding:9px 13px}.link{background:none;color:var(--teal);padding:6px 0;text-decoration:underline;text-underline-offset:3px}header{height:80px;background:white;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;padding:0 clamp(16px,4vw,48px);gap:10px}.brand{display:flex;align-items:center;gap:12px}.brandmark{background:var(--navy);color:white;border-radius:13px;width:47px;height:47px;display:grid;place-content:center;position:relative;font-size:19px;font-weight:800;letter-spacing:-1px}.brandmark span{position:absolute;right:4px;top:0;color:#7ce6ce;font-size:18px}.brand strong{font-size:20px;letter-spacing:-.7px;line-height:1}.dot{color:var(--teal)}.brand small{display:block;color:var(--muted);font-size:12px;margin-top:3px}.headright{display:flex;align-items:center;gap:13px}.private{color:var(--teal2);font-weight:600;font-size:13px;white-space:nowrap;display:flex;align-items:center;gap:7px}.private i{display:block;width:8px;height:8px;background:var(--teal);border-radius:50%}main{max-width:1450px;margin:0 auto;padding:32px clamp(16px,3vw,42px) 48px;min-height:calc(100vh - 153px)}h1,h2,h3,p{margin:0}h1{font-size:clamp(28px,4vw,45px);line-height:1.13;letter-spacing:-1.6px}h2{font-size:25px;line-height:1.2;letter-spacing:-.6px}h3{font-size:17px}p{color:var(--muted)}.lead{font-size:17px;margin-top:10px;max-width:700px}.panel{background:white;border:1px solid var(--border);border-radius:var(--radius)}.welcome{max-width:1020px;margin:22px auto 0}.welcomehero{padding:42px;background:var(--navy);color:white;border-radius:20px;display:grid;grid-template-columns:1fr 245px;align-items:center;gap:24px}.welcomehero p{color:#d1e4e6}.heroart{height:160px;border-radius:18px;border:1px solid #ffffff3b;background:#ffffff0b;padding:15px;display:grid;gap:10px;align-content:center;transform:rotate(-3deg)}.artline{display:flex;gap:10px;align-items:center;color:#e3f4f1;font-size:13px;padding:8px 10px;background:#ffffff0b;border-radius:8px}.artline b{display:grid;place-content:center;width:22px;height:22px;border-radius:5px;background:#66d7bf;color:#183b49}.welcomeform{margin-top:20px;padding:25px}.label{display:block;font-weight:650;margin-bottom:7px;color:var(--ink);font-size:14px}.input,textarea,select{display:block;width:100%;border:1px solid #bfcfd0;border-radius:9px;color:var(--ink);background:#fff;padding:12px;min-height:46px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:18px}.modegrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:10px 0 20px}.mode{padding:20px;background:#fff;border:1px solid var(--border);text-align:left;color:var(--ink);border-radius:12px}.mode[aria-pressed=true]{border:2px solid var(--teal);background:var(--light);padding:19px}.mode small{display:block;margin-top:7px;color:var(--muted);font-weight:400}.modeicon{color:var(--teal);font-size:25px;margin-bottom:7px}.actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.actions .right{margin-left:auto}.notice{font-size:14px;line-height:1.5;background:#fff5e8;color:#76551f;border:1px solid #f2deba;padding:12px 14px;border-radius:10px;margin-top:16px}.workspace{display:grid;grid-template-columns:239px minmax(0,1.25fr) minmax(275px,.8fr);gap:20px;align-items:start}.left{padding:20px 14px;position:sticky;top:20px}.progress{padding:0 7px 17px;border-bottom:1px solid var(--border);margin-bottom:13px}.progressline{display:flex;justify-content:space-between;align-items:center;font-size:14px;gap:10px}.progressline strong{color:var(--teal)}.track{height:7px;background:#e6eeed;border-radius:10px;overflow:hidden;margin-top:10px}.fill{height:100%;background:var(--teal);border-radius:10px;transition:width .25s}.sectionbtn{display:flex;gap:9px;align-items:center;width:100%;text-align:left;background:transparent;color:var(--muted);padding:11px 7px;font-size:14px;font-weight:550;margin:3px 0}.sectionbtn.active{background:var(--light);color:var(--teal2)}.sectionbtn:hover{background:#eef4f3}.stepnum{width:26px;height:26px;border:1px solid #cad7d7;border-radius:100%;display:grid;place-content:center;flex:none;font-size:12px}.sectionbtn.done .stepnum{background:#d9f0e9;border-color:#a9d8ca;color:var(--teal)}.sectionbtn.active .stepnum{background:var(--teal);color:white;border-color:var(--teal)}.sidebarbottom{border-top:1px solid var(--border);margin-top:14px;padding:14px 7px 0;font-size:13px;color:var(--muted)}.mainpanel{overflow:hidden}.paneltop{padding:19px 24px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:10px}.paneltop span{color:var(--muted);font-size:13px}.assistant{display:flex;align-items:center;gap:10px}.avatar{width:37px;height:37px;border-radius:11px;background:var(--light);display:grid;place-content:center;font-weight:800;color:var(--teal)}.qbody{padding:24px}.qmeta{font-size:13px;color:var(--teal);font-weight:700;margin-bottom:10px}.question{font-size:clamp(22px,2.4vw,28px);line-height:1.24;letter-spacing:-.6px;margin-bottom:11px}.hint{font-size:14px;color:var(--muted);margin:0 0 22px}.fieldarea{margin-top:20px}.choices{display:grid;gap:9px}.choice{background:white;border:1px solid var(--border);color:var(--ink);display:flex;align-items:center;gap:11px;min-height:49px;text-align:left;font-weight:500}.choice:before{content:"";width:17px;height:17px;border:1.5px solid #b9c9c7;border-radius:50%;flex:none}.choice[aria-pressed=true]{border-color:var(--teal);background:var(--light);color:var(--teal2);font-weight:650}.choice[aria-pressed=true]:before{border:5px solid var(--teal);background:white}.qbuttons{margin-top:22px}.skip{font-size:14px}.small{font-size:13px;color:var(--muted)}.rightpanel{padding:20px;position:sticky;top:20px}.rightpanel h3{margin-bottom:4px}.rightpanel p{font-size:13px}.summaryrow{border-top:1px solid var(--border);padding:12px 0;display:grid;gap:2px;font-size:14px}.summaryrow:first-of-type{margin-top:16px}.summaryrow strong{font-size:13px;color:var(--muted);font-weight:550}.summaryrow span{white-space:pre-wrap;overflow-wrap:anywhere}.summaryrow button{padding:0;text-align:left}.pending{color:#8a989c;font-style:italic}.pill{display:inline-block;font-size:12px;color:var(--teal2);background:var(--light);padding:4px 9px;border-radius:20px;font-weight:650}.error{color:#a5362b;font-size:14px;margin-top:8px}.reviewheader{max-width:1050px;margin:0 auto 20px;display:flex;justify-content:space-between;align-items:end;gap:20px}.reviewgrid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:20px;max-width:1050px;margin:0 auto}.mail{padding:24px;min-width:0}.mailhead{border-bottom:1px solid var(--border);padding-bottom:15px;margin-bottom:12px}.mailhead .subject{font-size:18px;font-weight:700;margin-top:7px;overflow-wrap:anywhere}.reportsection{padding:15px 0;border-bottom:1px solid var(--border)}.reportsection:last-child{border:0}.reportsection h3{color:var(--navy)}.reportline{margin:8px 0;color:var(--ink);overflow-wrap:anywhere;white-space:pre-wrap}.reportline b{font-weight:650}.reviewside{padding:20px;position:sticky;top:20px}.reviewside .actions{display:grid;margin-top:16px}.reviewside .actions button{width:100%}.check{display:flex;gap:9px;align-items:start;font-size:14px;margin-top:18px}.check input{width:18px;height:18px;margin-top:2px;accent-color:var(--teal);flex:none}.warning{background:#fff4e6;border:1px solid #f1d8b8;border-radius:10px;padding:13px;font-size:14px;margin-top:12px;color:#754920}.reviewedit{background:transparent;color:var(--teal);font-size:13px;padding:2px 6px;float:right}.rapid{max-width:980px;margin:auto}.rapid .panel{padding:24px;margin-top:18px}.rapid textarea{min-height:180px}.rapid .hint{margin-top:10px}.rapid .actions{margin-top:16px}footer{max-width:1450px;margin:auto;padding:16px clamp(16px,3vw,42px);display:flex;justify-content:space-between;gap:16px;font-size:12px;color:var(--muted)}#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--navy);color:white;border-radius:10px;padding:12px 18px;display:none;box-shadow:var(--shadow);z-index:10;max-width:90vw}.mobileprogress{display:none}.reviewactions{display:flex;justify-content:flex-end;gap:8px}.topintro{display:flex;justify-content:space-between;align-items:end;margin-bottom:20px;gap:12px}.topintro h1{font-size:28px;letter-spacing:-.7px}.topintro p{font-size:14px;margin-top:4px}
 @media(max-width:1100px){.workspace{grid-template-columns:220px minmax(0,1fr)}.rightpanel{display:none}}@media(max-width:720px){header{height:67px;padding:0 12px}.brandmark{width:39px;height:39px}.brand strong{font-size:17px}.brand small{font-size:11px}.private{display:none}.headright .ghost{font-size:12px;padding:8px}.welcome{margin-top:0}.welcomehero{padding:25px;grid-template-columns:1fr}.heroart{display:none}.welcomeform{padding:17px}.fields,.modegrid{grid-template-columns:1fr}.mode{padding:15px}.mode[aria-pressed=true]{padding:14px}.workspace{display:block}.left{position:static;margin-bottom:12px;padding:10px}.left .progress{padding:0 4px 7px;margin:0;border-bottom:0}.sections{display:flex;overflow:auto;gap:3px;scrollbar-width:thin}.sectionbtn{min-width:0;width:auto;padding:7px 8px;white-space:nowrap;flex:0 0 auto;font-size:0}.sectionbtn.active{font-size:12px}.sidebarbottom{display:none}.topintro{margin-bottom:13px}.topintro h1{font-size:23px}.topintro p{font-size:13px}.topintro .secondary{font-size:13px;padding:8px}.paneltop,.qbody{padding:16px}.qbody{min-height:310px}.reviewheader{display:block}.reviewheader .secondary{margin-top:12px}.reviewgrid{grid-template-columns:1fr}.reviewside{position:static;order:-1}.mail{padding:17px}.reviewside .actions{grid-template-columns:1fr 1fr}.actions .right{margin-left:0}.qbuttons .primary{flex:1}.rapid .panel{padding:18px}footer{display:block}.notice{font-size:13px}}
@@ -137,9 +137,91 @@
 
 .source-import{margin:0 0 16px;padding:14px 16px}.source-import p{margin:6px 0 0;line-height:1.55}.source-import strong{display:block}
 
+
+/* V5.1 — compact, on-demand assistance during guided entry */
+.guided-assist{margin-top:12px;padding:12px;border:1px solid #d5e5e1;background:#f6faf9;border-radius:12px;min-width:0}
+.guided-assist-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+.guided-assist-head strong{font-size:14px;color:#234843}
+.guided-assist-btns{display:flex;flex-wrap:wrap;gap:8px}
+.guided-assist-btns button{display:flex;align-items:center;gap:8px;justify-content:space-between;text-align:left;min-height:44px;padding:9px 11px;font-size:13px;font-weight:650;flex:1;min-width:0;white-space:normal}
+.guided-assist-btns .assist-count{color:#17665b;background:#e8f4ef;border-radius:6px;padding:3px 7px;white-space:nowrap;font-size:12px;flex:none}
+.assist-dialog{border:1px solid #ccdcd9;border-radius:16px;background:#fff;color:var(--ink);padding:0;width:min(760px,calc(100vw - 32px));max-width:100%;max-height:76vh;max-height:76dvh;margin:auto;box-shadow:0 24px 70px #142b3844;overflow:hidden}
+.assist-dialog[open]{display:flex;flex-direction:column}
+.assist-dialog::backdrop{background:#102b38a0}
+body:has(.assist-dialog[open]){overflow:hidden}
+.assist-dialog-top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 20px;border-bottom:1px solid #e3ebe9;flex:none}
+.assist-dialog-top h2{color:#17473f;font-size:20px;letter-spacing:-.3px;line-height:1.3}
+.assist-close{padding:7px 12px;min-height:44px;background:#eef5f3;color:#234b43;font-size:20px;line-height:1.1;min-width:44px}
+.assist-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;padding:9px 12px;border-bottom:1px solid #e4edeb;background:#f7faf9;flex:none}
+.assist-tabs button{font-size:13px;border:1px solid transparent;min-height:44px;padding:8px 10px;color:#536d66;background:transparent}
+.assist-tabs button[aria-pressed=true]{background:white;border-color:#cfe2dc;color:#12695d;box-shadow:0 1px 3px #18352a0c}
+.assist-dialog-body{min-height:0;overflow:auto;overscroll-behavior:contain;padding:16px 20px;background:#f7faf9;scrollbar-width:thin}
+.assist-dialog [hidden]{display:none!important}
+.assist-dialog .investigation,.assist-dialog .prevent-panel{border:0;background:transparent;border-radius:0;padding:0;margin:0}
+.assist-dialog .invest-head{align-items:center;margin-bottom:10px}
+.assist-dialog .invest-head h3{font-size:15px;margin:0}
+.assist-dialog .invest-list{margin-top:8px}
+.assist-dialog .invest-branch{margin:12px 0}
+.assist-dialog .invest-branch-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 7px;font-size:13px;color:#336259;font-weight:700}
+.assist-dialog .invest-question{background:white}
+.assist-dialog .invest-question summary{padding:10px 12px;min-height:48px}
+.assist-dialog .invest-question summary b{font-size:14px;line-height:1.35}
+.assist-dialog .invest-question[open]{border-color:#9fcfc0}
+.assist-dialog .invest-state{padding:4px 7px;border-radius:6px;background:#edf1f0;color:#52666b;font-size:11px;max-width:47%;text-align:left;line-height:1.35}
+.assist-dialog .invest-state[data-proof=observed]{color:#176349;background:#dff3e8}
+.assist-dialog .invest-state[data-proof=reported]{color:#88591a;background:#fff1d7}
+.assist-dialog .invest-state[data-proof=unknown]{color:#57656c;background:#e9eeee}
+.assist-dialog .invest-content{padding:10px 12px 12px}
+.assist-dialog .invest-content select,.assist-dialog .invest-content textarea{font-size:14px;min-height:44px}
+.assist-dialog .invest-content textarea{min-height:68px;resize:vertical}
+.assist-dialog .invest-content p{color:#455d63}
+.assist-dialog .invest-content .actions button,.assist-dialog .prevent-actions button{min-height:44px}
+.assist-tree-root{border:1px solid #cce2db;border-radius:10px;background:#eaf6f2;padding:10px 12px;text-align:left;color:#215b4f;font-size:14px;line-height:1.4}
+.assist-tree-root strong{display:block;color:#164c43}
+.assist-tree-root .small{display:block;margin-top:3px}
+.assist-tree-label{position:relative;border-left:2px solid #aed2c7;margin-left:12px;padding:8px 0 2px 12px;color:#486860;font-size:12px;font-weight:650}
+.assist-branch-list{border-left:2px solid #d1e5de;margin-left:12px;padding-left:12px}
+.assist-dialog .prevent-head{display:block}
+.assist-dialog .prevent-head p{margin:0 0 9px;color:#47645e;font-size:13px}
+.assist-dialog .prevent-group{border-radius:11px;margin:8px 0;background:white;min-width:0}
+.assist-dialog .prevent-group summary{padding:11px 12px;min-height:50px}
+.assist-dialog .prevent-group[open]{border-color:#9fcfc0}
+.assist-dialog .prevent-group summary strong{font-size:14px;line-height:1.4}
+.assist-dialog .prevent-group summary small{font-size:12px}
+.assist-dialog .prevent-items{padding:0 12px}
+.assist-dialog .prevent-item{padding:12px 0}
+.assist-dialog .prevent-item p{font-size:14px;line-height:1.55}
+.assist-dialog .prevent-category{font-size:12px}
+.assist-dialog .prevent-evidence{padding:8px 12px}
+.assist-dialog .prevent-evidence summary{padding:0;min-height:30px;font-weight:650;justify-content:flex-start;display:flex;gap:8px;cursor:pointer}
+.assist-dialog .prevent-evidence summary:after{font-size:15px}
+.assist-dialog .prevent-actions{flex-wrap:wrap}
+.assist-dialog .prevent-actions button{font-size:13px;flex:0 1 auto;padding:9px 12px}
+.assist-dialog-footer{padding:10px 16px;border-top:1px solid #e2ebe8;display:flex;gap:10px;justify-content:space-between;align-items:center;background:white;flex:none}
+.assist-dialog-footer button{font-size:13px;min-height:44px;padding:9px 12px;flex:none}
+.assist-feedback{color:#23735e;font-size:12px;line-height:1.3;min-width:0;overflow-wrap:anywhere}
+.assist-dialog .v9-why{padding:10px 12px;margin:10px 0;font-size:13px;border:1px solid #dce8e4;background:white}
+.assist-dialog .v9-why summary{margin:0;cursor:pointer}
+.assist-dialog .v9-why ol{margin:10px 0;padding-left:20px}
+@media(max-width:600px){
+ .guided-assist{padding:9px}
+ .guided-assist-btns{gap:6px}
+ .guided-assist-btns button{flex:1 1 125px;padding:8px 10px}
+ .assist-dialog{width:calc(100vw - 16px);max-height:76vh;max-height:76dvh;border-radius:14px}
+ .assist-dialog-top{padding:11px 13px}
+ .assist-dialog-top h2{font-size:18px}
+ .assist-tabs{padding:7px 9px}
+ .assist-dialog-body{padding:12px}
+ .assist-dialog-footer{padding:8px 12px;gap:8px}
+ .assist-dialog .invest-question summary{gap:6px}
+ .assist-branch-list{margin-left:7px;padding-left:8px}
+ .assist-tree-label{margin-left:7px}
+ .assist-dialog .prevent-actions button{flex:1 1 118px}
+}
+@media print{.guided-assist,.assist-dialog{display:none!important}}
 </style></head>
-<body><header><div class="brand"><div class="brandmark">AT<span>+</span></div><div><strong>AT CONNECT<span class="dot">.</span></strong><small>Prévention &amp; sécurité</small></div></div><div class="headright"><span class="private"><i></i> <span id="cloud-state">V5</span></span><button id="dashboard-nav" class="ghost">Tableau de bord</button><button id="restart" class="ghost">Nouvelle déclaration</button><button id="cloud-auth" class="ghost">Connexion</button></div></header>
-<main id="app"></main><footer><span>AT CONNECT · Version pilote · V5 · Apprentissage autonome</span><span>Mails non conservés · Registre sécurisé par magasin · Usage réel après validation.</span></footer>
+<body><header><div class="brand"><div class="brandmark">AT<span>+</span></div><div><strong>AT CONNECT<span class="dot">.</span></strong><small>Prévention &amp; sécurité</small></div></div><div class="headright"><span class="private"><i></i> <span id="cloud-state">V5.1</span></span><button id="dashboard-nav" class="ghost">Tableau de bord</button><button id="restart" class="ghost">Nouvelle déclaration</button><button id="cloud-auth" class="ghost">Connexion</button></div></header>
+<main id="app"></main><footer><span>AT CONNECT · Version pilote · V5.1 · Saisie simplifiée</span><span>Mails non conservés · Registre sécurisé par magasin · Usage réel après validation.</span></footer>
 <div id="toast" role="status" aria-live="polite"></div><script>
 (function(root){
 'use strict';
@@ -1644,7 +1726,7 @@ const $=id=>document.getElementById(id);
 function toast(t){const el=$("toast");el.textContent=t;el.style.display="block";clearTimeout(toast.timer);toast.timer=setTimeout(()=>el.style.display="none",3200)}
 function render(){
  const connected=Q.loggedIn&&Q.stores.length>0;
- $("dashboard-nav").hidden=!connected;$("restart").hidden=!connected;$("cloud-auth").textContent=Q.loggedIn?"Déconnexion":"Connexion";$("cloud-state").textContent=connected?"Connecté · V5":Q.loggedIn?"Accès en attente":"Mode test · V5";
+ $("dashboard-nav").hidden=!connected;$("restart").hidden=!connected;$("cloud-auth").textContent=Q.loggedIn?"Déconnexion":"Connexion";$("cloud-state").textContent=connected?"Connecté · V5.1":Q.loggedIn?"Accès en attente":"Mode test · V5.1";
  if(!connected&&!(state.view==="dashboard"&&dash.demo)&&!state.isDemo)state.view="auth";
  if(state.view==="auth")authScreen();else if(state.view==="dashboard")dashboard();else if(state.view==="home")home();else if(state.view==="rapid")rapid();else if(state.view==="guided")guided();else review();
 }
@@ -1843,32 +1925,45 @@ function bindTemporal(f){
 }
 const preventionStages={cause:{title:"Assistant d’analyse des causes",help:"Pistes à vérifier : aucun indice ne prouve à lui seul une cause. Examinez les facteurs directs et les facteurs en amont."},immediate:{title:"Assistant des mesures immédiates",help:"N’ajoutez comme réalisée qu’une mesure effectivement confirmée. Reportez une action non faite ou non confirmée dans les mesures proposées."},preventive:{title:"Assistant des mesures préventives",help:"Privilégiez la suppression du risque et les protections collectives, puis l’organisation et le suivi. Choisissez uniquement les actions adaptées."}};
 function investigationPanel(){
- const qs=I.questions(state.d,state.type);
- const count=qs.filter(q=>I.parse(state.d.cause,q)).length;
- return `<section class="investigation" aria-label="Enquête de prévention"><div class="invest-head"><div><h3>Enquête guidée</h3><p class="small">Distinguez les observations, les propos et les incertitudes. Aucun élément n’est une cause prouvée par défaut.</p></div><span class="invest-count">${count}/${qs.length}</span></div><div class="invest-list">${qs.map((q,i)=>{const a=I.parse(state.d.cause,q);return `<details class="invest-question" data-invest-card="${esc(q.id)}" ${i===0?"open":""}><summary><span><small>${esc(q.risk)}</small><b>${esc(q.title)}</b></span><span class="invest-state">${a?esc(I.status[a.status]):"À documenter"}</span></summary><div class="invest-content"><p>${esc(q.question)}</p><label class="label" for="invest-status-${i}">Nature de l’information</label><select id="invest-status-${i}" data-invest-status><option value="">Choisir…</option>${Object.entries(I.status).map(([key,label])=>`<option value="${key}" ${a?.status===key?"selected":""}>${esc(label)}</option>`).join("")}</select><label class="label" for="invest-answer-${i}">Précision et source (si connues)</label><textarea id="invest-answer-${i}" rows="2" maxlength="1000" data-invest-answer placeholder="Ex. : constat de l’équipe après les faits" ${a?.status==="unknown"?"disabled":""}>${esc(a?.answer||"")}</textarea><p class="error" data-invest-error role="alert"></p><div class="actions"><button type="button" class="secondary" data-invest-save>Reporter dans l’analyse</button><button type="button" class="link" data-invest-remove ${a?"":"hidden"}>Retirer</button></div></div></details>`}).join("")}</div></section>`;
+ const qs=I.questions(state.d,state.type),results=qs.map(q=>I.parse(state.d.cause,q));
+ const count=results.filter(Boolean).length,first=results.findIndex(a=>!a);
+ const risks=P.analyze(state.d,state.type).risks.filter(r=>r.direct);
+ const branches=new Map();qs.forEach((q,i)=>{if(!branches.has(q.risk))branches.set(q.risk,[]);branches.get(q.risk).push({q,i,a:results[i]});});
+ const root=risks.length?risks.map(r=>r.title).join(" · "):"Événement à préciser";
+ return `<section class="investigation" aria-label="Enquête de prévention"><div class="invest-head"><h3>Facteurs à documenter</h3><span class="invest-count" aria-live="polite">${count}/${qs.length}</span></div><div class="assist-tree-root"><strong>Événement décrit</strong>${esc(root)}<span class="small">Les branches sont des pistes à explorer, non des causes prouvées.</span></div><div class="assist-tree-label">Conditions et facteurs possibles</div><div class="assist-branch-list">${[...branches].map(([risk,entries])=>`<section class="invest-branch"><div class="invest-branch-head">${esc(risk)}</div><div class="invest-list">${entries.map(({q,i,a})=>`<details class="invest-question" name="guided-investigation" data-invest-card="${esc(q.id)}" ${i===first?"open":""}><summary><span><b>${esc(q.title)}</b></span><span class="invest-state" data-proof="${esc(a?.status||"")}">${a?esc(I.status[a.status]):"À documenter"}</span></summary><div class="invest-content"><p>${esc(q.question)}</p><label class="label" for="invest-status-${i}">Nature de l’information</label><select id="invest-status-${i}" data-invest-status><option value="">Choisir…</option>${Object.entries(I.status).map(([key,label])=>`<option value="${key}" ${a?.status===key?"selected":""}>${esc(label)}</option>`).join("")}</select><label class="label" for="invest-answer-${i}">Précision et source</label><textarea id="invest-answer-${i}" rows="2" maxlength="1000" data-invest-answer placeholder="Ex. : constat de l’équipe après les faits" ${a?.status==="unknown"?"disabled":""}>${esc(a?.answer||"")}</textarea><p class="error" data-invest-error role="alert"></p><div class="actions"><button type="button" class="primary" data-invest-save>Ajouter à ma réponse</button><button type="button" class="link" data-invest-remove ${a?"":"hidden"}>Retirer</button></div></div></details>`).join("")}</div></section>`).join("")}</div><details class="v9-why"><summary>Comment analyser les causes ?</summary><ol><li>Quel événement a immédiatement précédé l’accident ?</li><li>Quelles conditions matérielles ou environnementales étaient présentes ?</li><li>Quels facteurs d’organisation sont établis ?</li><li>Quelles informations manquent pour vérifier les liens ?</li></ol><p>Ne retenez que les liens étayés par les faits.</p></details></section>`;
 }
 function bindInvestigation(){
  const questions=new Map(I.questions(state.d,state.type).map(q=>[q.id,q]));const t=$("answer");if(!t)return;
  const refresh=()=>{
   const count=[...questions.values()].filter(q=>I.parse(t.value,q)).length;
-  const badge=document.querySelector(".invest-count");if(badge)badge.textContent=count+"/"+questions.size;
+  document.querySelectorAll(".invest-count,.guided-invest-progress").forEach(badge=>badge.textContent=count+"/"+questions.size);
  };
  document.querySelectorAll("[data-invest-card]").forEach(card=>{
   const q=questions.get(card.dataset.investCard),st=card.querySelector("[data-invest-status]"),text=card.querySelector("[data-invest-answer]"),error=card.querySelector("[data-invest-error]"),remove=card.querySelector("[data-invest-remove]"),label=card.querySelector(".invest-state");
   st.onchange=()=>{text.disabled=st.value==="unknown";error.textContent="";};
-  card.querySelector("[data-invest-save]").onclick=()=>{try{t.value=I.upsert(t.value,q,st.value,text.value);error.textContent="";label.textContent=I.status[st.value];remove.hidden=false;refresh();toast("Élément reporté dans l’analyse. Enregistrez pour l’appliquer au mail.");}catch(e){error.textContent=e.message;}};
-  remove.onclick=()=>{t.value=I.remove(t.value,q);st.value="";text.value="";text.disabled=false;error.textContent="";label.textContent="À documenter";remove.hidden=true;refresh();};
+  card.querySelector("[data-invest-save]").onclick=()=>{try{t.value=I.upsert(t.value,q,st.value,text.value);error.textContent="";label.textContent=I.status[st.value];label.dataset.proof=st.value;remove.hidden=false;refresh();assistFeedback("Élément ajouté à votre réponse. Enregistrez-la pour l’appliquer.");}catch(e){error.textContent=e.message;}};
+  remove.onclick=()=>{t.value=I.remove(t.value,q);st.value="";text.value="";text.disabled=false;error.textContent="";label.textContent="À documenter";label.dataset.proof="";remove.hidden=true;refresh();assistFeedback("Élément retiré de votre réponse.");};
  });
 }
 function preventionPanel(stage){
  if(!preventionStages[stage])return "";
- const info=preventionStages[stage],groups=P.stageItems(state.d,state.type,stage);
- return `<section class="prevent-panel" aria-label="${esc(info.title)}"><div class="prevent-head"><div><h3>${esc(info.title)}</h3><p>${esc(info.help)}</p></div><span class="prevent-tag">Analyse locale</span></div>${groups.length===1&&groups[0].id==="general"?'<div class="prevent-empty">Aucun mécanisme précis détecté pour le moment. Complétez le récit et vérifiez les éléments ci-dessous.</div>':''}
- ${stage==="cause"?investigationPanel():""}
- 
- ${stage==="cause"?`<details class="v9-why"><summary>Questionnement des causes (5 pourquoi / arbre des causes)</summary><ol><li>Quel événement a directement précédé la blessure ?</li><li>Quelles conditions ont rendu cet événement possible ?</li><li>Quels éléments du matériel, de l’environnement ou de la tâche sont établis ?</li><li>Quelles décisions ou conditions d’organisation ont contribué à la situation ?</li><li>Quelles observations faut-il réunir pour vérifier les liens et agir à la source ?</li></ol><p class="small">Ne forcez pas cinq réponses : les causes peuvent être multiples. Ne retenez que des liens étayés.</p></details>`:""}
- ${groups.map((g,i)=>`<details class="prevent-group" ${i===0?"open":""}><summary><span><strong>${esc(g.title)}</strong><small>${esc(g.level)}</small></span><span class="prevent-count">${g.items.length}</span></summary>${g.evidence.length?`<div class="prevent-evidence"><strong>Indices du dossier</strong><div>${g.evidence.map(e=>`<span class="prevent-chip">${esc(e.label)} : ${esc(e.terms.map(t=>t.term).join(", "))}${e.reported?" (rapporté / à confirmer)":""}</span>`).join("")}</div></div>`:""}<div class="prevent-items">${g.items.map(it=>`<article class="prevent-item"><span class="prevent-category">${esc(it.label)}</span><p>${esc(it.text)}</p><div class="actions prevent-actions">${stage==="immediate"?`<button class="secondary" type="button" data-pick-prevention="${esc(it.id)}" data-pick-mode="confirmed">Confirmer réalisée</button><button class="secondary" type="button" data-pick-prevention="${esc(it.id)}" data-pick-mode="planned">Reporter en prévention</button>`:`<button class="secondary" type="button" data-pick-prevention="${esc(it.id)}" data-pick-mode="proposal">Ajouter cette piste</button>`}</div></article>`).join("")}</div></details>`).join("")}
- <p class="small prevent-source">Démarche inspirée de l’<a href="${esc(P.SOURCE)}" target="_blank" rel="noopener noreferrer">analyse des accidents du travail de l’INRS</a>. Aucune conclusion ni mesure n’est validée automatiquement.</p></section>`;
+ const info=preventionStages[stage],groups=P.stageItems(state.d,state.type,stage),count=groups.reduce((n,g)=>n+g.items.length,0);
+ const qs=stage==="cause"?I.questions(state.d,state.type):[],done=qs.filter(q=>I.parse(state.d.cause,q)).length;
+ const tree=stage==="cause";
+ const suggestions=`<section class="prevent-panel" aria-label="${esc(info.title)}"><div class="prevent-head"><p>${esc(info.help)}</p></div>${groups.length===1&&groups[0].id==="general"?'<div class="prevent-empty">Aucun mécanisme précis détecté pour le moment.</div>':''}${groups.map((g,i)=>`<details name="guided-suggestions" class="prevent-group" ${i===0?"open":""}><summary><span><strong>${esc(g.title)}</strong><small>${esc(g.level)}</small></span><span class="prevent-count" aria-label="${g.items.length} suggestions">${g.items.length}</span></summary>${g.evidence.length?`<details class="prevent-evidence"><summary>Voir les indices du dossier</summary><div>${g.evidence.map(e=>`<span class="prevent-chip">${esc(e.label)} : ${esc(e.terms.map(t=>t.term).join(", "))}${e.reported?" (rapporté / à confirmer)":""}</span>`).join("")}</div></details>`:""}<div class="prevent-items">${g.items.map(it=>`<article class="prevent-item"><span class="prevent-category">${esc(it.label)}</span><p>${esc(it.text)}</p><div class="actions prevent-actions">${stage==="immediate"?`<button class="secondary" type="button" data-pick-prevention="${esc(it.id)}" data-pick-mode="confirmed">Confirmer réalisée</button><button class="secondary" type="button" data-pick-prevention="${esc(it.id)}" data-pick-mode="planned">Reporter en prévention</button>`:`<button class="secondary" type="button" data-pick-prevention="${esc(it.id)}" data-pick-mode="proposal">Ajouter à ma réponse</button>`}</div></article>`).join("")}</div></details>`).join("")}<p class="small prevent-source">Démarche : <a href="${esc(P.SOURCE)}" target="_blank" rel="noopener noreferrer">analyse des accidents du travail de l’INRS</a>. Aucune cause ou action n’est validée automatiquement.</p></section>`;
+ return `<section class="guided-assist" aria-label="Aide à la saisie"><div class="guided-assist-head"><strong>Aide à la saisie</strong></div><div class="guided-assist-btns">${tree?`<button type="button" class="secondary" data-assist-open="tree" aria-haspopup="dialog"><span>Arbre des causes</span><span class="assist-count guided-invest-progress">${done}/${qs.length}</span></button>`:""}<button type="button" class="secondary" data-assist-open="suggestions" aria-haspopup="dialog"><span>Suggestions</span><span class="assist-count">${count}</span></button></div></section><dialog id="guided-assist-dialog" class="assist-dialog" aria-labelledby="guided-assist-title"><div class="assist-dialog-top"><h2 id="guided-assist-title">${tree?"Aide à l’analyse":esc(info.title)}</h2><button class="assist-close" type="button" data-assist-close aria-label="Fermer l’aide">×</button></div>${tree?`<div class="assist-tabs" role="group" aria-label="Type d’aide"><button type="button" data-assist-tab="tree" aria-pressed="true">Arbre des causes</button><button type="button" data-assist-tab="suggestions" aria-pressed="false">Suggestions</button></div>`:""}<div class="assist-dialog-body">${tree?`<div data-assist-content="tree">${investigationPanel()}</div>`:""}<div data-assist-content="suggestions" ${tree?"hidden":""}>${suggestions}</div></div><div class="assist-dialog-footer"><div class="assist-feedback" id="assist-feedback" role="status" aria-live="polite">Les ajouts sont reportés dans votre réponse.</div><button class="primary" type="button" data-assist-close>Retour à ma réponse</button></div></dialog>`;
+}
+function assistFeedback(message){const el=$("assist-feedback"),dlg=$("guided-assist-dialog");if(el&&dlg?.open)el.textContent=message;else toast(message);}
+function bindGuidedAssistant(){
+ const dlg=$("guided-assist-dialog");if(!dlg)return;
+ let opener=null;const body=dlg.querySelector(".assist-dialog-body");
+ function select(which){dlg.querySelectorAll("[data-assist-content]").forEach(el=>{el.hidden=el.dataset.assistContent!==which;});dlg.querySelectorAll("[data-assist-tab]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.assistTab===which)));if(body)body.scrollTop=0;}
+ document.querySelectorAll("[data-assist-open]").forEach(b=>b.onclick=()=>{opener=b;select(b.dataset.assistOpen);if(!dlg.open)dlg.showModal();});
+ dlg.querySelectorAll("[data-assist-tab]").forEach(b=>b.onclick=()=>select(b.dataset.assistTab));
+ dlg.querySelectorAll("[data-assist-close]").forEach(b=>b.onclick=()=>dlg.close());
+ dlg.addEventListener("close",()=>{if(opener?.isConnected)opener.focus();});
+ // Also keep each accordion exclusive in browsers without details[name] support.
+ for(const selector of [".invest-question",".prevent-group"]){const list=[...dlg.querySelectorAll(selector)];for(const d of list)d.addEventListener("toggle",()=>{if(d.open)for(const peer of list)if(peer!==d&&peer.open)peer.open=false;});}
 }
 function appendProposal(value,proposal){const v=String(value||"").trim();if(v.split("\n").some(line=>line.trim()===proposal))return v;if([A.U,A.NA].includes(v))return proposal;return [v,proposal].filter(Boolean).join("\n");}
 function bindPrevention(stage){
@@ -1883,10 +1978,10 @@ function bindPrevention(stage){
    for(const planned of document.querySelectorAll("[data-pick-mode=planned]"))if(planned.dataset.pickPrevention===item.id){planned.textContent="Déclarée réalisée";planned.disabled=true;}
   }
   if(mode==="planned"){
-   if(t.value.split("\n").some(line=>line.trim()===item.insert)){toast("Cette mesure est déclarée réalisée dans votre réponse. Corrigez d’abord ce statut si nécessaire.");return;}
-   const f=A.fields.find(x=>x.id==="preventive");const next=appendProposal(state.d.preventive,item.planned);persist(f,next);btn.textContent="Reportée en prévention";btn.disabled=true;toast("Proposition reportée en mesures préventives, pas en action réalisée.");return;
+   if(t.value.split("\n").some(line=>line.trim()===item.insert)){assistFeedback("Cette mesure est déjà déclarée réalisée. Corrigez son statut si nécessaire.");return;}
+   const f=A.fields.find(x=>x.id==="preventive");const next=appendProposal(state.d.preventive,item.planned);persist(f,next);btn.textContent="Reportée en prévention";btn.disabled=true;assistFeedback("Proposition reportée en prévention, pas en action réalisée.");return;
   }
-  t.value=appendProposal(t.value,item.insert);btn.textContent="Ajouté";btn.disabled=true;toast(mode==="confirmed"?"Réalisation déclarée : vérifiez la formulation.":"Piste ajoutée à vérifier / valider.");
+  t.value=appendProposal(t.value,item.insert);btn.textContent="Ajouté";btn.disabled=true;assistFeedback(mode==="confirmed"?"Réalisation déclarée.":"Piste ajoutée à votre réponse.");
  });
 }
 function localLegalReview(){
@@ -1932,7 +2027,7 @@ app.innerHTML=`<div class="topintro"><div><h1>Déclaration d'accident</h1><p>${e
 document.querySelectorAll("[data-choice]").forEach(b=>b.onclick=()=>{state.choice=b.dataset.choice;document.querySelectorAll("[data-choice]").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));$("qerror").textContent=""});
 document.querySelectorAll("[data-section]").forEach(b=>b.onclick=()=>{commitCurrent();const ff=active().filter(x=>x.section===+b.dataset.section);if(ff.length)jump((ff.find(x=>!A.answered(state.d,x.id))||ff[0]).id,state.fromReview,state.rapidMissing)});
 document.querySelectorAll("[data-edit]").forEach(b=>b.onclick=()=>{commitCurrent();jump(b.dataset.edit,state.fromReview,state.rapidMissing)});
-bindPrevention(f.id);if(f.id==="cause")bindInvestigation();
+bindPrevention(f.id);if(f.id==="cause")bindInvestigation();bindGuidedAssistant();
 if(temporal)bindTemporal(f);
 bind("next",()=>goNext(f.type==="choice"?state.choice:$("answer").value));
 bind("previous",()=>{if(state.fromReview){showReview();return;}if(state.rapidMissing){commitCurrent();showReview();return;}commitCurrent();const list=active(),i=list.findIndex(x=>x.id===f.id);if(i>0)jump(list[i-1].id)});
@@ -2072,3 +2167,4 @@ render();
 })();
 
 </script></body></html>
+
